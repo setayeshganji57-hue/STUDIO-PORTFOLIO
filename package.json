@@ -1,0 +1,31 @@
+{
+  "name": "sg-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "photos": "node scripts/process-photos.mjs",
+    "predev": "npm run photos",
+    "dev": "next dev",
+    "prebuild": "npm run photos",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "npm run photos && tsc --noEmit",
+    "test": "node --test scripts/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "sharp": "0.35.6",
+    "typescript": "7.0.2"
+  }
+}

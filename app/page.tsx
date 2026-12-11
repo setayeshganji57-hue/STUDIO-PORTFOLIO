@@ -1,0 +1,92 @@
+import Link from "next/link";
+import { categories, home, site } from "@/site.config";
+import { photoById, photosIn } from "@/lib/photos";
+import { links, roman } from "@/lib/site";
+import { sizesFor } from "@/lib/sizes";
+import { Picture } from "@/components/Picture";
+import { HeroSequence } from "@/components/HeroSequence";
+
+const TALL_VIEWPORT = "(max-aspect-ratio: 1/1)";
+
+export default function HomePage() {
+  const slides = home.hero
+    .map((slide, i) => {
+      const wide = photoById(slide.wide);
+      const tall = photoById(slide.tall) ?? wide;
+      if (!wide || !tall) return null;
+      return (
+        <Picture
+          key={slide.wide}
+          photo={wide}
+          alt={`${wide.caption || "Opening photograph"} — ${site.name}`}
+          sizes={sizesFor(1)}
+          priority={i === 0}
+          alternate={{ photo: tall, media: TALL_VIEWPORT, sizes: sizesFor(1) }}
+        />
+      );
+    })
+    .filter((s) => s !== null);
+
+  return (
+    <>
+      {slides.length > 0 && <HeroSequence slides={slides} label={`Selected photographs by ${site.name}`} />}
+
+      <section className="intro">
+        <h1 className="intro__line">{home.intro}</h1>
+        <div className="intro__aside">
+          <p className="label">{site.location.line}</p>
+          <Link href="/contact" className="cta">
+            {home.cta}
+          </Link>
+        </div>
+      </section>
+
+      <section className="index" aria-labelledby="work-heading">
+        <h2 id="work-heading" className="label index__heading">
+          {home.workHeading}
+        </h2>
+        <ul className="index__grid">
+          {categories.map((c, i) => {
+            const photos = photosIn(c.folder);
+            const cover = photos.find((p) => p.orientation === "portrait") ?? photos[0];
+            return (
+              <li key={c.slug}>
+                <Link href={`/work/${c.slug}`} className="index__item">
+                  <span className="index__image">
+                    {cover && (
+                      <Picture
+                        photo={cover}
+                        alt=""
+                        sizes={sizesFor(0.25, "calc(50vw - 26px)")}
+                      />
+                    )}
+                  </span>
+                  <span className="index__title">
+                    <span className="numeral">{roman(i + 1)}</span>
+                    {c.title}
+                  </span>
+                  <span className="label index__count">{photos.length} photographs</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section className="closing">
+        <h2 className="closing__heading">{home.closingHeading}</h2>
+        <p className="closing__text">{home.closingText}</p>
+        <p className="closing__actions">
+          <Link href="/contact" className="cta">
+            Contact the studio
+          </Link>
+          {links.email && (
+            <a href={links.email} className="cta cta--quiet">
+              {site.email}
+            </a>
+          )}
+        </p>
+      </section>
+    </>
+  );
+}

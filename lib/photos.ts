@@ -37,7 +37,9 @@ export function photosIn(folder: string): Photo[] {
 /** Look up "<folder>/<file name without extension>". */
 export function photoById(id: string): Photo | undefined {
   const folder = id.split("/")[0];
-  return photosIn(folder).find((p) => p.id === id);
+  const photo = photosIn(folder).find((p) => p.id === id);
+  if (!photo) console.warn(`⚠ site.config.ts mentions photo "${id}", but there is no such file in /photos.`);
+  return photo;
 }
 
 export function ogImageFor(folder: string): string | undefined {

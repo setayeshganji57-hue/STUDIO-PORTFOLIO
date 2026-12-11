@@ -88,7 +88,7 @@ export const home = {
    * The first slide loads first, so pick your strongest image.
    */
   hero: [
-    { wide: "hotels-travel/01-placeholder-landscape", tall: "portraits/01-placeholder-portrait" },
+    { wide: "hotels-travel/01-placeholder-landscape", tall: "portraits/02-placeholder-portrait" },
     { wide: "weddings-events/01-placeholder-landscape", tall: "weddings-events/02-placeholder-portrait" },
     { wide: "food-beverage/01-placeholder-landscape", tall: "food-beverage/02-placeholder-portrait" },
   ],

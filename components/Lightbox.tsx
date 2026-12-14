@@ -1,6 +1,15 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+  type ReactNode,
+  type TouchEvent,
+} from "react";
 
 export type LightboxPhoto = { src: string; widths: number[]; width: number; height: number; alt: string };
 
@@ -35,14 +44,20 @@ function Slide({ photo, hidden = false }: { photo: LightboxPhoto; hidden?: boole
 
 /**
  * Wraps a gallery: a click on any `a[data-index]` inside opens that photo full
- * screen. Previous / next with the buttons or the arrow keys; Escape, the
- * close button or a click beside the photo closes it.
+ * screen. Previous / next with the buttons, the arrow keys or a swipe left /
+ * right on touch screens; Escape, the close button or a tap beside the photo
+ * closes it.
  */
 export function Lightbox({ photos, title, children }: { photos: LightboxPhoto[]; title: string; children: ReactNode }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const grid = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState<number | null>(null);
   const count = photos.length;
+
+  // Swipe: the photo follows the finger sideways; past SWIPE_MIN px it moves on.
+  const touch = useRef<{ x: number; y: number; dx: number; horizontal: boolean | null } | null>(null);
+  const swiped = useRef(false);
 
   const go = useCallback(
     (step: number) => setIndex((i) => (i === null ? i : (i + step + count) % count)),
@@ -62,6 +77,27 @@ export function Lightbox({ photos, title, children }: { photos: LightboxPhoto[];
     const d = dialog.current;
     if (index !== null && d && !d.open) d.showModal();
   }, [index]);
+
+  // A drag on the photo must not also start a browser scroll (that would
+  // swallow the next tap), so it is cancelled here. React's touch listeners are
+  // passive and cannot do this.
+  const isOpen = index !== null;
+  useEffect(() => {
+    const el = stage.current;
+    if (!isOpen || !el) return;
+    const block = (event: globalThis.TouchEvent) => {
+      const t = touch.current;
+      if (!t || event.touches.length !== 1) return;
+      const dx = event.touches[0].clientX - t.x;
+      const dy = event.touches[0].clientY - t.y;
+      // Decide once, after a few pixels, whether this is a sideways swipe.
+      if (t.horizontal === null && Math.hypot(dx, dy) > 8) t.horizontal = Math.abs(dx) > Math.abs(dy);
+      // Nothing in the viewer scrolls, so a one-finger drag never starts a scroll.
+      if (t.horizontal !== null && event.cancelable) event.preventDefault();
+    };
+    el.addEventListener("touchmove", block, { passive: false });
+    return () => el.removeEventListener("touchmove", block);
+  }, [isOpen]);
 
   // When it closes, bring the last photo seen into view and give it focus.
   const onClose = () => {
@@ -83,6 +119,42 @@ export function Lightbox({ photos, title, children }: { photos: LightboxPhoto[];
     }
   };
 
+  const shift = (dx: number, animate = false) => {
+    const picture = stage.current?.querySelector<HTMLElement>(".lightbox__picture");
+    if (!picture) return;
+    picture.style.transition = animate ? "transform 0.2s ease-out" : "none";
+    picture.style.transform = dx ? `translateX(${dx}px)` : "";
+  };
+
+  const onTouchStart = (event: TouchEvent) => {
+    swiped.current = false;
+    if (event.touches.length !== 1) return (touch.current = null);
+    touch.current = { x: event.touches[0].clientX, y: event.touches[0].clientY, dx: 0, horizontal: null };
+  };
+
+  const onTouchMove = (event: TouchEvent) => {
+    const t = touch.current;
+    if (!t || event.touches.length !== 1) return;
+    // Whether it is a sideways swipe is decided in the listener below.
+    if (!t.horizontal) return;
+    const dx = event.touches[0].clientX - t.x;
+    t.dx = dx;
+    shift(dx);
+  };
+
+  const onTouchEnd = () => {
+    const t = touch.current;
+    touch.current = null;
+    if (!t?.horizontal) return;
+    swiped.current = true;
+    if (count > 1 && Math.abs(t.dx) > SWIPE_MIN) {
+      shift(0);
+      go(t.dx < 0 ? 1 : -1);
+    } else {
+      shift(0, true);
+    }
+  };
+
   const photo = index === null ? null : photos[index];
 
   return (
@@ -98,6 +170,8 @@ export function Lightbox({ photos, title, children }: { photos: LightboxPhoto[];
         onKeyDown={onKeyDown}
         // A click on the empty space around the photo closes it.
         onClick={(event) => {
+          // The tap that ends a swipe is not a click on the background.
+          if (swiped.current) return void (swiped.current = false);
           const target = event.target as HTMLElement;
           if (target === event.currentTarget || target.classList.contains("lightbox__stage")) dialog.current?.close();
         }}
@@ -112,7 +186,17 @@ export function Lightbox({ photos, title, children }: { photos: LightboxPhoto[];
                 Close
               </button>
             </div>
-            <div className="lightbox__stage">
+            <div
+              ref={stage}
+              className="lightbox__stage"
+              onTouchStart={onTouchStart}
+              onTouchMove={onTouchMove}
+              onTouchEnd={onTouchEnd}
+              onTouchCancel={() => {
+                touch.current = null;
+                shift(0, true);
+              }}
+            >
               <Slide key={index} photo={photo} />
               {/* The neighbours load in the background, so the next click is instant. */}
               {count > 1 && <Slide key={`n${index}`} photo={photos[(index + 1) % count]} hidden />}
@@ -134,6 +218,9 @@ export function Lightbox({ photos, title, children }: { photos: LightboxPhoto[];
     </>
   );
 }
+
+/** How far, in pixels, a swipe must travel to change photo. */
+const SWIPE_MIN = 50;
 
 function Arrow({ flip = false }: { flip?: boolean }) {
   return (

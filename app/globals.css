@@ -840,6 +840,8 @@ html:has(.lightbox[open]) {
   place-items: center;
   min-height: 0;
   padding-inline: var(--pad);
+  /* Sideways swipes go to the viewer; pinch-to-zoom still works. */
+  touch-action: pinch-zoom;
 }
 
 .lightbox__picture {

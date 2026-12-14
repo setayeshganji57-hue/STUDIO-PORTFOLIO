@@ -38,8 +38,11 @@ search engines and screen readers. No text is shown under the photos.
 
 **Layout** is automatic: a compact grid, three columns on desktop and two on phones.
 Every photo keeps its own shape and goes into the shortest column, in file order.
-Clicking a photo opens it full screen; the arrow buttons or the ← / → keys move
-between photos, and Esc closes it. Try different orders to change the rhythm.
+Clicking a photo opens it full screen; the arrow buttons, the ← / → keys or a
+swipe left / right on a phone move between photos, and Esc closes it. Every
+project in every category uses this same gallery, including new ones: adding a
+folder of photos and its entry in `site.config.ts` is all it takes. Try
+different orders to change the rhythm.
 
 **Remove a photo** by deleting the file. If it was a cover or part of the opening
 sequence, point `cover` / `home.hero` in `site.config.ts` at another file.

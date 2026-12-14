@@ -20,6 +20,8 @@ Photos are grouped by **category → project**. Each project gets its own page
        terme-olimia/
      brands-products/
        adidas-originals/
+     sport-outdoor/
+       ski/
      …
      about/            ← the photo on the About page
    ```

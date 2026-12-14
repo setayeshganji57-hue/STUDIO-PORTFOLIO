@@ -14,7 +14,7 @@ export const site = {
   founder: "Seta Shah",
   /** Used for search engines and link previews. */
   description:
-    "Photography studio based in Rome, available across Europe. Hotels & travel, portraits, weddings & events, food & beverage.",
+    "Photography studio based in Rome, available across Europe. Hotels & travel, portraits, weddings & events, food & beverage, brands & products, sport & outdoor.",
 
   /** The live address of the site, no trailing slash. Vercel sets one automatically if left empty. */
   url: "" as string,
@@ -204,6 +204,40 @@ export const categories: Category[] = [
       },
     ],
   },
+  {
+    slug: "sport-outdoor",
+    folder: "sport-outdoor",
+    cover: "ski/06-jump-off-rocky-cliff",
+    title: "Sport & Outdoor",
+    intro: "Speed, altitude and effort — athletes, coaches and the mountains they move through.",
+    seoDescription: "Sport and outdoor photography in Rome and across Europe — skiing, mountain biking, athletes and fitness.",
+    projects: [
+      {
+        slug: "ski",
+        title: "Ski",
+        intro: "Freeride lines, cliff drops and slalom gates — and the snowball fights after.",
+        cover: "07-inverted-flip-into-sunburst",
+      },
+      {
+        slug: "mountain-biking",
+        title: "Mountain biking",
+        intro: "Alpine meadows, autumn forests and snowy trails, ridden at full speed.",
+        cover: "06-mountain-bike-jump-at-sunset",
+      },
+      {
+        slug: "athletes",
+        title: "Athletes",
+        intro: "Boxers, dancers and athletes in the studio and the gym — strength, shaped by light.",
+        cover: "10-boxer-in-locker-room",
+      },
+      {
+        slug: "personal-training",
+        title: "Personal training",
+        intro: "A trainer and clients at work — coaching, effort and the trust between them.",
+        cover: "18-trainer-coaching-suspension-straps",
+      },
+    ],
+  },
 ];
 
 /** HOME PAGE text and opening images. */
@@ -243,7 +277,7 @@ export const about = {
     {
       title: "Experience",
       paragraphs: [
-        "More than forty commercial projects have taken us into thermal spa resorts and seaside hotels, restaurant kitchens, fashion and footwear campaigns, care homes and celebrations. Recent work includes Terme Olimia, Villa Bellevue and adidas Originals.",
+        "More than forty commercial projects have taken us into thermal spa resorts and seaside hotels, restaurant kitchens, fashion and footwear campaigns, ski slopes and mountain trails, gyms, care homes and celebrations. Recent work includes Terme Olimia, Villa Bellevue and adidas Originals.",
         "Every brief asks for something different. What stays the same is the approach: careful preparation, a calm presence on set, and photographs that show a place honestly — at its very best.",
       ],
     },

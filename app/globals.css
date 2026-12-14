@@ -257,7 +257,7 @@ picture img {
   cursor: pointer;
 }
 
-@media (min-width: 1180px) {
+@media (min-width: 1320px) {
   .header__nav {
     display: flex;
     align-items: center;

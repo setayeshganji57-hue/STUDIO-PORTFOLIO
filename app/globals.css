@@ -680,7 +680,7 @@ picture img {
 .project-card__title {
   font-family: var(--serif);
   font-weight: 300;
-  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  font-size: clamp(1.5rem, 2vw, 2rem);
   line-height: 1.1;
 }
 
@@ -695,8 +695,14 @@ picture img {
 @media (min-width: 768px) {
   .projects {
     grid-template-columns: repeat(2, 1fr);
-    gap: 5rem var(--gap);
+    gap: 4rem var(--gap);
     padding-bottom: 7rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .projects {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -718,76 +724,187 @@ picture img {
   gap: 1rem 2rem;
 }
 
-/* ---------- Gallery: the exhibition sequence ---------- */
+/* ---------- Gallery: compact grid ----------
+   Masonry in plain CSS grid. One row unit (--u) is 1/100 of a column's width
+   and the gap is 3 units, so the gap is the same across and down. Each photo
+   spans round(100 × height / width) + 3 rows (see components/Gallery.tsx),
+   keeps its own shape, and auto-placement puts it in the shortest column. */
 
 .gallery {
-  display: flex;
-  flex-direction: column;
-  gap: 3.5rem;
+  container-type: inline-size;
   padding-bottom: 5rem;
 }
 
-.row {
-  display: flex;
-  flex-direction: column;
-  gap: 3.5rem;
+.grid {
+  --cols: 2;
+  --u: calc(100cqi / (103 * var(--cols) - 3));
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-auto-rows: var(--u);
+  column-gap: calc(3 * var(--u));
 }
 
-.plate figcaption {
-  display: flex;
-  align-items: baseline;
-  gap: 0.9rem;
-  margin-top: 0.8rem;
+.grid__item {
+  grid-row: span var(--span);
+  min-height: 0;
+  padding-bottom: calc(3 * var(--u));
+}
+
+.grid__item a,
+.grid__item picture {
+  display: block;
+  height: 100%;
+}
+
+.grid__item a {
+  cursor: zoom-in;
+}
+
+.grid__item img {
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.3s ease;
+}
+
+.grid__item a:hover img {
+  opacity: 0.86;
+}
+
+@media (min-width: 900px) {
+  .grid {
+    --cols: 3;
+  }
 }
 
 @media (min-width: 768px) {
   .gallery {
-    gap: 7rem;
     padding-bottom: 7rem;
   }
+}
 
-  .row {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    column-gap: var(--gap);
+/* Browsers without container units: plain columns. */
+@supports not (width: 1cqi) {
+  .grid {
+    display: block;
+    columns: var(--cols);
+    column-gap: 12px;
   }
 
-  .row--full .plate {
-    grid-column: 1 / -1;
+  .grid__item {
+    break-inside: avoid;
+    padding-bottom: 12px;
   }
 
-  .row--wide.row--left .plate {
-    grid-column: 1 / 9;
+  .grid__item img {
+    height: auto;
+  }
+}
+
+/* ---------- Lightbox (native <dialog>: focus trap and Escape for free) ---------- */
+
+html:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+.lightbox {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.lightbox[open] {
+  display: grid;
+  grid-template-rows: 4rem minmax(0, 1fr) 5rem;
+}
+
+.lightbox::backdrop {
+  background: var(--paper);
+}
+
+.lightbox__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: var(--pad);
+}
+
+.lightbox__stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding-inline: var(--pad);
+  /* Sideways swipes go to the viewer; pinch-to-zoom still works. */
+  touch-action: pinch-zoom;
+}
+
+.lightbox__picture {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+}
+
+.lightbox__picture img {
+  height: auto;
+}
+
+/* Next and previous photos, loading out of sight. */
+.lightbox__preload {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lightbox__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 calc(var(--pad) - 12px) env(safe-area-inset-bottom);
+}
+
+.lightbox__arrow {
+  padding: 16px 12px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.lightbox__arrow:hover {
+  color: var(--accent);
+}
+
+@media (min-width: 900px) {
+  .lightbox__stage {
+    padding-inline: 7rem;
   }
 
-  .row--wide.row--right .plate {
-    grid-column: 5 / -1;
+  /* Arrows at the sides, level with the middle of the photo. */
+  .lightbox__nav {
+    position: absolute;
+    inset: 50% 0 auto;
+    translate: 0 -50%;
+    padding-block: 0;
+    pointer-events: none;
   }
 
-  .row--single.row--left .plate {
-    grid-column: 2 / 7;
+  .lightbox__arrow {
+    pointer-events: auto;
   }
 
-  .row--single.row--right .plate {
-    grid-column: 7 / 12;
-  }
-
-  .row--pair .plate--a {
-    grid-column: 1 / 8;
-  }
-
-  .row--pair .plate--b {
-    grid-column: 9 / -1;
-    align-self: end;
-  }
-
-  .row--flip .plate--a {
-    grid-column: 1 / 5;
-    align-self: start;
-  }
-
-  .row--flip .plate--b {
-    grid-column: 6 / -1;
+  .lightbox__arrow svg {
+    width: 44px;
+    height: 22px;
   }
 }
 

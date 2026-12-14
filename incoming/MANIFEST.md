@@ -1,11 +1,15 @@
 # Incoming photos from Canva
 
-Two decks so far, in the order they were collected:
+Four decks so far, in the order they were collected:
 
-1. **“commercial photography”** (66 pages, design `DAFyLxsTBQk`): files named `pNN-…` (2-digit page numbers). Sections below, up to “Second deck”.
-2. **“wedding Portfolio Presentation”** (108 pages, design `DAFxhj0nNUc`): files named `pNNN-…` (3-digit page numbers). See “Second deck” at the end.
+1. **“commercial photography”** (66 pages, design `DAFyLxsTBQk`): files named `pNN-…` (2-digit page numbers) in the original category folders. See “First deck”.
+2. **“wedding Portfolio Presentation”** (108 pages, design `DAFxhj0nNUc`): files named `pNNN-…` (3-digit page numbers). See “Second deck”.
+3. **“ski photography”** (21 pages, design `DAFyMIarxG0`): everything is in `ski/`. See “Third deck”.
+4. **“Sport photography portfolio”** (22 pages, design `DAFxC23vfu0`): everything is in `sports/`. See “Fourth deck”.
 
-## Totals across both decks
+`ski/` and `sports/` are new folders: the site has no matching category yet. Kept apart, the two decks’ 2-digit page numbers can’t clash.
+
+## Totals across all decks
 
 | Folder | Files |
 |---|---|
@@ -13,9 +17,11 @@ Two decks so far, in the order they were collected:
 | hotels-travel | 58 |
 | portraits | 8 |
 | products | 22 |
+| ski | 25 |
+| sports | 25 |
 | unsorted | 1 |
 | weddings-events | 190 |
-| **total** | **289** |
+| **total** | **339** |
 
 ---
 
@@ -417,3 +423,121 @@ Filenames use **3-digit page numbers** (`p005-…`, `p104-…`), so they never c
 - **Page 77**: its photo is a second upload of the same file as page 68 (byte-identical), so it is saved once as `weddings-events/p068-aerial-ceremony-aisle.jpg`.
 - Photos reused on several pages are saved once under the first page; see “Also on pages”.
 - Nothing else failed: every other upload of the owner’s used in the deck was downloaded.
+
+---
+
+# Third deck: “ski photography” (21 pages)
+
+Collected 2026-12-14 the same way as the earlier decks: the largest rendition the design’s view link serves for each of the owner’s uploads, saved byte-for-byte. **These are not the original upload files.** Sizes are each file’s real pixel size. Canva’s listing is sometimes 1px wider, from rounding.
+
+## Count
+
+25 files, all in `ski/`.
+
+## Notes
+
+- `ski/p06-powder-turn-in-alpine-bowl.jpg` and `ski/p15-powder-turn-in-alpine-bowl-second-frame.jpg` are two frames from the same burst (the skier’s position and spray differ), not duplicates. Both are kept; you’ll probably want only one.
+
+## Files (third deck)
+
+| Page | Folder | File | Pixels | File size | Also on pages |
+|---|---|---|---|---|---|
+| 3 | ski | p03-backflip-above-cloud-inversion.jpg | 2318 × 1580 | 503 KB | 5 |
+| 4 | ski | p04-powder-turn-blue-sky.jpg | 2371 × 1626 | 596 KB | 5 |
+| 6 | ski | p06-jump-off-rocky-cliff.jpg | 1047 × 1614 ⚠ | 589 KB | – |
+| 6 | ski | p06-powder-turn-in-alpine-bowl.jpg | 2384 × 1587 | 600 KB | – |
+| 7 | ski | p07-inverted-flip-into-sunburst.jpg | 2353 × 1634 | 704 KB | – |
+| 8 | ski | p08-deep-powder-spray.jpg | 1229 × 1597 ⚠ | 465 KB | – |
+| 8 | ski | p08-jump-between-snowy-pines.jpg | 1045 × 1511 ⚠ | 375 KB | – |
+| 9 | ski | p09-jump-through-larch-branches.jpg | 2368 × 1594 | 649 KB | – |
+| 10 | ski | p10-downhill-racer-in-tuck.jpg | 2311 × 1545 | 369 KB | – |
+| 10 | ski | p10-powder-face-shot-red-jacket.jpg | 2212 × 1625 | 461 KB | – |
+| 11 | ski | p11-cliff-drop-blue-sky.jpg | 2391 × 1592 | 591 KB | – |
+| 11 | ski | p11-jump-into-the-sun.jpg | 2342 × 1602 | 612 KB | – |
+| 11 | ski | p11-yellow-jacket-jump-snow-spray.jpg | 2386 × 1607 | 1414 KB | – |
+| 12 | ski | p12-powder-turn-among-pines.jpg | 2399 × 1548 | 711 KB | – |
+| 13 | ski | p13-skier-framed-by-snowy-branches.jpg | 2399 × 1604 | 759 KB | – |
+| 13 | ski | p13-skier-on-ridge-mountain-panorama.jpg | 2397 × 1618 | 890 KB | – |
+| 14 | ski | p14-night-flip-under-floodlights.jpg | 2272 × 1615 | 1078 KB | – |
+| 15 | ski | p15-powder-turn-in-alpine-bowl-second-frame.jpg | 2316 × 1597 | 588 KB | – |
+| 16 | ski | p16-slalom-racer-through-gate.jpg | 1169 × 744 ⚠ | 178 KB | – |
+| 17 | ski | p17-slalom-gates-blue-sky.jpg | 1169 × 1638 ⚠ | 194 KB | – |
+| 17 | ski | p17-slalom-racer-gate-angle.jpg | 1169 × 1664 ⚠ | 119 KB | – |
+| 18 | ski | p18-jump-above-lake-view.jpg | 1170 × 780 ⚠ | 222 KB | – |
+| 19 | ski | p19-friends-toasting-beers-apres-ski.jpg | 1170 × 1602 ⚠ | 280 KB | – |
+| 19 | ski | p19-snowball-hit-to-face.jpg | 1170 × 1557 ⚠ | 566 KB | – |
+| 20 | ski | p20-snowball-fight-lake-view.jpg | 1169 × 790 ⚠ | 171 KB | – |
+
+⚠ = under 2000px on the long edge.
+
+## Under 2000px (third deck)
+
+10 of 25 files are under 2000px on the long edge: `ski/p06-jump-off-rocky-cliff.jpg` (1047 × 1614), `ski/p08-deep-powder-spray.jpg` (1229 × 1597), `ski/p08-jump-between-snowy-pines.jpg` (1045 × 1511), `ski/p16-slalom-racer-through-gate.jpg` (1169 × 744), `ski/p17-slalom-gates-blue-sky.jpg` (1169 × 1638), `ski/p17-slalom-racer-gate-angle.jpg` (1169 × 1664), `ski/p18-jump-above-lake-view.jpg` (1170 × 780), `ski/p19-friends-toasting-beers-apres-ski.jpg` (1170 × 1602), `ski/p19-snowball-hit-to-face.jpg` (1170 × 1557), `ski/p20-snowball-fight-lake-view.jpg` (1169 × 790).
+
+## Not collected from the third deck, and why
+
+- **Page 1 (cover)**: the same Canva stock images as the other decks. Skipped.
+- **“Concrete” texture** (Canva stock, pages 8 and 11): skipped.
+- **Page 2**: the photographer photo, already saved as `unsorted/p002-photographer-with-camera-black-and-white.jpg`.
+- **Page 21**: no photos.
+- Photos reused on pages 5 (from pages 3 and 4) are saved once under the first page.
+
+
+---
+
+# Fourth deck: “Sport photography portfolio” (22 pages)
+
+Collected 2026-12-14 the same way as the earlier decks: the largest rendition the design’s view link serves for each of the owner’s uploads, saved byte-for-byte. **These are not the original upload files.** Sizes are each file’s real pixel size. Canva’s listing is sometimes 1px wider, from rounding.
+
+## Count
+
+25 files, all in `sports/`: mountain biking (p3–7), gym, boxing and fitness (p9–21).
+
+## Notes
+
+- `sports/p09-woman-dumbbell-row-in-gym.png` is a **PNG**, because that’s how it was uploaded to Canva. It has no transparency. It was kept as a PNG rather than re-encoded. The site’s photo build accepts `.png` (see `scripts/photo-lib.mjs`), so it can be published as is.
+
+## Files (fourth deck)
+
+| Page | Folder | File | Pixels | File size | Also on pages |
+|---|---|---|---|---|---|
+| 3 | sports | p03-mountain-bike-on-alpine-meadow.jpg | 2400 × 1652 | 832 KB | – |
+| 4 | sports | p04-mountain-bike-berm-corner.jpg | 2399 × 1598 | 1019 KB | – |
+| 5 | sports | p05-fat-bike-birch-forest.jpg | 2400 × 1636 | 881 KB | 8 |
+| 5 | sports | p05-fat-bike-snowy-forest.jpg | 2399 × 1530 | 987 KB | – |
+| 5 | sports | p05-mountain-bike-autumn-forest.jpg | 2400 × 1547 | 1046 KB | – |
+| 6 | sports | p06-mountain-bike-jump-at-sunset.jpg | 2399 × 1594 | 752 KB | 7 |
+| 7 | sports | p07-mountain-biker-through-autumn-leaves.jpg | 2400 × 1684 | 871 KB | – |
+| 7 | sports | p07-mountain-bikers-on-rocky-ridge.jpg | 2400 × 1607 | 1076 KB | – |
+| 9 | sports | p09-woman-dumbbell-row-in-gym.png | 2400 × 1500 | 5303 KB | 13 |
+| 10 | sports | p10-boxer-in-locker-room.jpg | 2399 × 1686 | 489 KB | – |
+| 10 | sports | p10-boxer-in-ring-corner.jpg | 1364 × 1800 ⚠ | 436 KB | – |
+| 11 | sports | p11-athlete-between-coloured-lights.jpg | 2400 × 1752 | 382 KB | 13 |
+| 12 | sports | p12-dancer-leap-in-studio.jpg | 1235 × 1608 ⚠ | 200 KB | – |
+| 12 | sports | p12-man-lifting-dumbbell-from-rack.jpg | 2399 × 1678 | 750 KB | – |
+| 13 | sports | p13-woman-stretching-teal-backdrop.jpg | 2394 × 1623 | 526 KB | – |
+| 14 | sports | p14-trainer-lunge-with-dumbbells.jpg | 1200 × 1710 ⚠ | 412 KB | 15 |
+| 15 | sports | p15-trainer-lunge-smiling.jpg | 1199 × 1726 ⚠ | 384 KB | – |
+| 16 | sports | p16-trainer-on-stability-ball.jpg | 1198 × 766 ⚠ | 194 KB | – |
+| 17 | sports | p17-trainer-kettlebell-squat.jpg | 1200 × 1736 ⚠ | 381 KB | – |
+| 17 | sports | p17-trainer-portrait-arms-crossed.jpg | 1200 × 1736 ⚠ | 370 KB | – |
+| 18 | sports | p18-trainer-coaching-suspension-straps.jpg | 1198 × 765 ⚠ | 216 KB | 19 |
+| 19 | sports | p19-coaching-kettlebell-lunge.jpg | 1198 × 763 ⚠ | 238 KB | – |
+| 20 | sports | p20-assisted-dumbbell-press.jpg | 1200 × 1727 ⚠ | 449 KB | – |
+| 20 | sports | p20-partner-medicine-ball-sit-ups.jpg | 1198 × 743 ⚠ | 208 KB | 21 |
+| 20 | sports | p20-trainer-and-client-portrait.jpg | 1200 × 1727 ⚠ | 461 KB | – |
+
+⚠ = under 2000px on the long edge.
+
+## Under 2000px (fourth deck)
+
+12 of 25 files are under 2000px on the long edge: `sports/p10-boxer-in-ring-corner.jpg` (1364 × 1800), `sports/p12-dancer-leap-in-studio.jpg` (1235 × 1608), `sports/p14-trainer-lunge-with-dumbbells.jpg` (1200 × 1710), `sports/p15-trainer-lunge-smiling.jpg` (1199 × 1726), `sports/p16-trainer-on-stability-ball.jpg` (1198 × 766), `sports/p17-trainer-kettlebell-squat.jpg` (1200 × 1736), `sports/p17-trainer-portrait-arms-crossed.jpg` (1200 × 1736), `sports/p18-trainer-coaching-suspension-straps.jpg` (1198 × 765), `sports/p19-coaching-kettlebell-lunge.jpg` (1198 × 763), `sports/p20-assisted-dumbbell-press.jpg` (1200 × 1727), `sports/p20-partner-medicine-ball-sit-ups.jpg` (1198 × 743), `sports/p20-trainer-and-client-portrait.jpg` (1200 × 1727).
+
+## Not collected from the fourth deck, and why
+
+- **Page 1 (cover)**: the same Canva stock images. Skipped.
+- **“Concrete” texture** (Canva stock, pages 13 and 20): skipped.
+- **Page 2**: the photographer photo, already saved in `unsorted/`.
+- **Page 22**: no photos.
+- Photos reused on pages 7, 8, 13, 15, 19 and 21 are saved once under the first page; see “Also on pages”.
+- Nothing else failed in either deck.

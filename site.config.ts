@@ -85,6 +85,24 @@ export const categories: Category[] = [
     seoDescription: "Hotel and travel photography from Rome, for hotels and destinations across Europe.",
     projects: [
       {
+        slug: "thurstan-zetter-bloomsbury",
+        title: "Thurstan — Zetter Bloomsbury",
+        client: "Hotel",
+        location: "London",
+        year: 2024,
+        intro: "Four-poster rooms, deep-coloured walls and lamplit corners in a Georgian townhouse hotel in Bloomsbury.",
+        cover: "10-four-poster-bed-and-yellow-armchair",
+      },
+      {
+        slug: "the-wild-rabbit",
+        title: "The Wild Rabbit",
+        client: "Inn with rooms",
+        location: "Kingham, Cotswolds",
+        year: 2024,
+        intro: "A Cotswold-stone inn through the seasons — fireside rooms, the kitchen's plates and the countryside around it.",
+        cover: "01-stone-facade-with-wisteria",
+      },
+      {
         slug: "villa-bellevue",
         title: "Villa Bellevue",
         client: "Hotel",
@@ -254,6 +272,15 @@ export const categories: Category[] = [
     intro: "Campaigns and still life for brands — the product, its people and the place it belongs.",
     seoDescription: "Brand campaign and product photography in Rome and across Europe, for fashion, lifestyle and design brands.",
     projects: [
+      {
+        slug: "antler",
+        title: "Antler",
+        client: "Luggage campaign",
+        location: "United Kingdom",
+        year: 2024,
+        intro: "Friends, suitcases and a long weekend away — by car through English parkland, then aboard a vintage Pullman train.",
+        cover: "09-friends-around-vintage-car",
+      },
       {
         slug: "adidas-originals",
         title: "adidas Originals",

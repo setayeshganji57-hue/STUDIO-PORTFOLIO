@@ -135,16 +135,71 @@ export const categories: Category[] = [
   {
     slug: "weddings-events",
     folder: "weddings-events",
-    cover: "celebrations/39-event-table-flowers-detail",
+    cover: "petra-matej/044-couple-kiss-by-lake",
     title: "Weddings & Events",
     intro: "Celebrations as they really felt — documented quietly, edited with care.",
     seoDescription: "Wedding and event photography in Rome, Italy and across Europe.",
     projects: [
       {
-        slug: "celebrations",
-        title: "Selected celebrations",
-        intro: "A wedding ceremony and a banquet table — the people and the details of the day.",
-        cover: "63-bride-and-groom-at-ceremony",
+        slug: "sara-luka",
+        title: "Sara & Luka",
+        location: "Koper",
+        year: 2021,
+        intro: "Getting ready by the window, then golden hour on the rocks above the sea.",
+        cover: "009-couple-embrace-by-sparkling-sea",
+      },
+      {
+        slug: "katja-jure",
+        title: "Katja & Jure",
+        year: 2021,
+        intro: "A rooftop ceremony above the sea, a church blessing and a reception that danced until late.",
+        cover: "029-couple-embrace-on-terrace-at-sunset",
+      },
+      {
+        slug: "petra-matej",
+        title: "Petra & Matej",
+        location: "Velenje",
+        year: 2021,
+        intro: "A horse-drawn carriage, a lakeside ceremony under a pampas arch and a first dance beneath the chandeliers.",
+        cover: "045-newlyweds-under-pampas-arch",
+      },
+      {
+        slug: "carmen-pedro",
+        title: "Carmen & Pedro",
+        year: 2022,
+        intro: "A castle wedding above a mountain lake, from the first look to the last dance.",
+        cover: "061-couple-kiss-with-mountain-lake-view",
+      },
+      {
+        slug: "zala-gregor",
+        title: "Zala & Gregor",
+        year: 2022,
+        intro: "A white floral arch by the sea, vows in the garden and fireworks to end the night.",
+        cover: "071-couple-under-white-floral-arch-by-sea",
+      },
+      {
+        slug: "rose-gianluca",
+        title: "Rose & Gianluca",
+        location: "Trento",
+        year: 2023,
+        intro: "Rain, umbrellas and a red convertible — a misty forest wedding that made the most of the weather.",
+        cover: "084-bride-and-father-under-umbrella",
+      },
+      {
+        slug: "lila-francesco",
+        title: "Lila & Francesco",
+        location: "Napoli",
+        year: 2023,
+        intro: "A garden ceremony among tall trees, pink carnations — and two chihuahuas in tuxedos.",
+        cover: "094-couple-walking-forest-path",
+      },
+      {
+        slug: "maria-juan",
+        title: "Maria & Juan",
+        location: "Sitges",
+        year: 2023,
+        intro: "A cathedral ceremony, confetti on the steps and a cake cut in the garden.",
+        cover: "099-kiss-with-veil-outside-cathedral",
       },
     ],
   },
@@ -255,7 +310,7 @@ export const home = {
   hero: [
     { wide: "hotels-travel/villa-bellevue/34-terrace-red-parasol-sea-view", tall: "hotels-travel/villa-bellevue/34-reading-under-parasols" },
     { wide: "food-beverage/gostisce-irsic/22-octopus-salad-red-wine", tall: "food-beverage/gostisce-irsic/18-chef-plating-dish" },
-    { wide: "weddings-events/celebrations/63-bride-and-groom-at-ceremony", tall: "weddings-events/celebrations/39-event-table-flowers-detail" },
+    { wide: "weddings-events/rose-gianluca/082-bride-and-groom-at-ceremony", tall: "weddings-events/zala-gregor/069-event-table-flowers-detail" },
     { wide: "brands-products/napsie/08-camper-van-campfire-sunset", tall: "brands-products/adidas-originals/26-red-track-jacket-sneakers-by-wall" },
   ],
 } as const;
@@ -265,7 +320,7 @@ export const about = {
   heading: "About the studio",
   lead: "SS Studio is a photography studio based in Rome, making images for hotels, restaurants, brands and the people behind them — across Europe and beyond.",
   /** Photo shown on the About page: "<folder>/<file name without .jpg>". */
-  portrait: "about/01-placeholder-portrait",
+  portrait: "about/02-photographer-with-camera-black-and-white",
   sections: [
     {
       title: "Background",
@@ -277,7 +332,7 @@ export const about = {
     {
       title: "Experience",
       paragraphs: [
-        "More than forty commercial projects have taken us into thermal spa resorts and seaside hotels, restaurant kitchens, fashion and footwear campaigns, ski slopes and mountain trails, gyms, care homes and celebrations. Recent work includes Terme Olimia, Villa Bellevue and adidas Originals.",
+        "More than forty commercial projects and over seventy weddings have taken us into thermal spa resorts and seaside hotels, restaurant kitchens, fashion and footwear campaigns, ski slopes and mountain trails, gyms, care homes and celebrations. Recent work includes Terme Olimia, Villa Bellevue and adidas Originals.",
         "Every brief asks for something different. What stays the same is the approach: careful preparation, a calm presence on set, and photographs that show a place honestly — at its very best.",
       ],
     },

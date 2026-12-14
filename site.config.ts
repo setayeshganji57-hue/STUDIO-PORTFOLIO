@@ -43,11 +43,14 @@ export const site = {
  * slug   → the web address: /work/<slug>
  * folder → the folder your photos live in: /photos/<folder>/
  * title  → the name shown on the site
+ * cover  → the photo shown for this category on the Home page:
+ *          "<folder>/<file name without .jpg>"
  */
 export const categories = [
   {
     slug: "hotels-travel",
     folder: "hotels-travel",
+    cover: "hotels-travel/34-reading-under-parasols",
     title: "Hotels & Travel",
     intro: "Places made to be remembered — rooms, light and the quiet hours between arrivals.",
     seoDescription: "Hotel and travel photography from Rome, for hotels and destinations across Europe.",
@@ -55,6 +58,7 @@ export const categories = [
   {
     slug: "portraits",
     folder: "portraits",
+    cover: "portraits/13-senior-woman-resistance-band-exercise",
     title: "Portraits",
     intro: "Unhurried portraits, made with patience and natural light.",
     seoDescription: "Portrait photography in Rome and across Europe, for individuals, artists and brands.",
@@ -62,6 +66,7 @@ export const categories = [
   {
     slug: "weddings-events",
     folder: "weddings-events",
+    cover: "weddings-events/39-event-table-flowers-detail",
     title: "Weddings & Events",
     intro: "Celebrations as they really felt — documented quietly, edited with care.",
     seoDescription: "Wedding and event photography in Rome, Italy and across Europe.",
@@ -69,9 +74,18 @@ export const categories = [
   {
     slug: "food-beverage",
     folder: "food-beverage",
+    cover: "food-beverage/18-chef-plating-dish",
     title: "Food & Beverage",
     intro: "Kitchens, tables and bars — the craft behind every plate and glass.",
     seoDescription: "Food, restaurant and bar photography in Rome and across Europe.",
+  },
+  {
+    slug: "brands-products",
+    folder: "brands-products",
+    cover: "brands-products/27-man-in-yellow-shirt-on-sculpture",
+    title: "Brands & Products",
+    intro: "Campaigns and still life for brands — the product, its people and the place it belongs.",
+    seoDescription: "Brand campaign and product photography in Rome and across Europe, for fashion, lifestyle and design brands.",
   },
 ] as const;
 
@@ -88,9 +102,10 @@ export const home = {
    * The first slide loads first, so pick your strongest image.
    */
   hero: [
-    { wide: "hotels-travel/01-placeholder-landscape", tall: "portraits/02-placeholder-portrait" },
-    { wide: "weddings-events/01-placeholder-landscape", tall: "weddings-events/02-placeholder-portrait" },
-    { wide: "food-beverage/01-placeholder-landscape", tall: "food-beverage/02-placeholder-portrait" },
+    { wide: "hotels-travel/34-terrace-red-parasol-sea-view", tall: "hotels-travel/34-reading-under-parasols" },
+    { wide: "food-beverage/22-octopus-salad-red-wine", tall: "food-beverage/18-chef-plating-dish" },
+    { wide: "weddings-events/63-bride-and-groom-at-ceremony", tall: "weddings-events/39-event-table-flowers-detail" },
+    { wide: "hotels-travel/08-camper-van-campfire-sunset", tall: "brands-products/26-red-track-jacket-sneakers-by-wall" },
   ],
 } as const;
 

@@ -45,10 +45,10 @@ export default function HomePage() {
         <h2 id="work-heading" className="label index__heading">
           {home.workHeading}
         </h2>
-        <ul className="index__grid">
+        <ul className="index__grid" style={{ "--cols": Math.min(categories.length, 5) } as React.CSSProperties}>
           {categories.map((c, i) => {
             const photos = photosIn(c.folder);
-            const cover = photos.find((p) => p.orientation === "portrait") ?? photos[0];
+            const cover = photoById(c.cover) ?? photos.find((p) => p.orientation === "portrait") ?? photos[0];
             return (
               <li key={c.slug}>
                 <Link href={`/work/${c.slug}`} className="index__item">
@@ -57,7 +57,7 @@ export default function HomePage() {
                       <Picture
                         photo={cover}
                         alt=""
-                        sizes={sizesFor(0.25, "calc(50vw - 26px)")}
+                        sizes={`(min-width: 1100px) calc((min(100vw, 1760px) - 160px) / ${Math.min(categories.length, 5)}), (min-width: 768px) calc((100vw - 96px) / 3), calc(50vw - 26px)`}
                       />
                     )}
                   </span>

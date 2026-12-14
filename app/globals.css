@@ -257,7 +257,7 @@ picture img {
   cursor: pointer;
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1180px) {
   .header__nav {
     display: flex;
     align-items: center;
@@ -282,6 +282,7 @@ picture img {
   }
 
   .header__nav a {
+    white-space: nowrap;
     padding-block: 0.4rem;
     text-underline-offset: 0.45em;
     text-decoration-thickness: 1px;
@@ -493,7 +494,13 @@ picture img {
   }
 
   .index__grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .index__grid {
+    grid-template-columns: repeat(var(--cols, 4), 1fr);
   }
 }
 

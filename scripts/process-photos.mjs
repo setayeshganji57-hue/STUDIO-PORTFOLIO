@@ -29,10 +29,14 @@ const OUT_DIR = path.join(ROOT, "public", "_img");
 const CACHE_DIR = path.join(ROOT, ".next", "cache", "sg-photos");
 const MANIFEST = path.join(ROOT, "generated", "photos.json");
 
-/** Encoding settings. Changing any of them re-encodes every photo. */
+/**
+ * Encoding settings. Changing any of them re-encodes every photo.
+ * AVIF effort 2 is ~5x faster than effort 4 for ~15% larger files; it keeps a
+ * build without cache well inside Vercel's 45-minute build limit.
+ */
 const SETTINGS = {
-  version: 1,
-  avif: { quality: 52, effort: 4, chromaSubsampling: "4:2:0" },
+  version: 2,
+  avif: { quality: 52, effort: 2, chromaSubsampling: "4:2:0" },
   webp: { quality: 78, effort: 4, smartSubsample: true },
   blurWidth: 16,
   og: { width: 1200, height: 630, quality: 82 },

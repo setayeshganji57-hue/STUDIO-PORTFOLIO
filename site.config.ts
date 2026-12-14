@@ -111,6 +111,12 @@ export const categories: Category[] = [
         intro: "Rooms, courtyard and slow mornings at a family-run guesthouse.",
         cover: "17-couple-breakfast-in-bed-cheese-board",
       },
+      {
+        slug: "seaside-resort",
+        title: "Seaside resort",
+        intro: "Cabanas, a floating breakfast, paddleboards on the bay and the pool after dark.",
+        cover: "05-pool-cabanas-reflected-in-water",
+      },
     ],
   },
   {
@@ -211,6 +217,24 @@ export const categories: Category[] = [
     intro: "Kitchens, tables and bars — the craft behind every plate and glass.",
     seoDescription: "Food, restaurant and bar photography in Rome and across Europe.",
     projects: [
+      {
+        slug: "signature-dishes",
+        title: "Signature dishes",
+        intro: "Tasting menus plated, torched, smoked and flambéed — fine dining photographed course by course.",
+        cover: "06-green-terrine-on-folded-napkin",
+      },
+      {
+        slug: "cocktails",
+        title: "Cocktails",
+        intro: "Smoke, foam, fire and fresh garnish — the bar's signature drinks, shot in the studio and by the sea.",
+        cover: "19-red-cocktail-in-dry-ice-from-above",
+      },
+      {
+        slug: "moka-summer-still-life",
+        title: "Moka — Summer Still Life",
+        intro: "A moka pot, biscuits, cocoa and late-summer peaches, caught in raking afternoon light.",
+        cover: "04-biscuits-and-cocoa-from-above",
+      },
       {
         slug: "gostisce-irsic",
         title: "Gostišče Iršič",

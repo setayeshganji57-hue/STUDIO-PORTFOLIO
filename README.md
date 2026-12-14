@@ -34,10 +34,12 @@ Photos are grouped by **category → project**. Each project gets its own page
 
 **Alt text** comes from the file name, minus the number:
 `03-amalfi-terrace-at-dusk.jpg` → *Amalfi terrace at dusk*. Descriptive names help
-search engines and screen readers. Under each photo the site shows only its plate number.
+search engines and screen readers. No text is shown under the photos.
 
-**Layout** is automatic: wide photos alternate full-width and two-thirds; two tall
-photos in a row become a spread. Try different orders to change the rhythm.
+**Layout** is automatic: a compact grid, three columns on desktop and two on phones.
+Every photo keeps its own shape and goes into the shortest column, in file order.
+Clicking a photo opens it full screen; the arrow buttons or the ← / → keys move
+between photos, and Esc closes it. Try different orders to change the rhythm.
 
 **Remove a photo** by deleting the file. If it was a cover or part of the opening
 sequence, point `cover` / `home.hero` in `site.config.ts` at another file.
@@ -126,6 +128,6 @@ Node 20.9 or newer.
 
 - Type: Cormorant Garamond (display) + Inter Tight (text), self-hosted via `next/font`.
 - Colours: paper `#FAF8F4`, ink `#171615`, muted `#6B665F`, hairline `#E4DFD7`, terracotta accent `#9C4E34`.
-- Details: plate numbers on every photo (*Pl. 01*), Roman-numeral categories, numbered projects,
+- Details: Roman-numeral categories, numbered projects,
   Rome's live local time in the header, the studio's coordinates in the footer.
 - All styling is in `app/globals.css`.

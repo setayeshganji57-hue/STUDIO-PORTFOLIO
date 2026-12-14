@@ -1,96 +1,64 @@
+import type { CSSProperties } from "react";
 import type { Photo } from "@/lib/photos";
-import { plate } from "@/lib/site";
-import { sizesFor } from "@/lib/sizes";
-import { Picture } from "./Picture";
 import { site } from "@/site.config";
-
-type Row =
-  | { kind: "full"; items: [Photo] }
-  | { kind: "wide"; side: "left" | "right"; items: [Photo] }
-  | { kind: "single"; side: "left" | "right"; items: [Photo] }
-  | { kind: "pair"; flip: boolean; items: [Photo, Photo] };
+import { Picture } from "./Picture";
+import { Lightbox, type LightboxPhoto } from "./Lightbox";
 
 /**
- * Lays photos out like an exhibition sequence: wide images alternate between
- * full width and two-thirds, tall images pair up as a spread.
+ * Grid geometry, shared with `.grid` in globals.css: a column is ROW_UNITS
+ * rows wide, and the gap between photos is GAP_UNITS rows. Each photo spans
+ * as many rows as its height needs, so photos keep their own shape and each
+ * one goes into the shortest column (a masonry layout in plain CSS grid).
  */
-export function buildRows(photos: Photo[]): Row[] {
-  const rows: Row[] = [];
-  let landscapes = 0;
-  let singles = 0;
-  let pairs = 0;
-  for (let i = 0; i < photos.length; i++) {
-    const p = photos[i];
-    const next = photos[i + 1];
-    if (p.orientation !== "landscape") {
-      if (next && next.orientation !== "landscape") {
-        rows.push({ kind: "pair", flip: pairs++ % 2 === 1, items: [p, next] });
-        i++;
-      } else {
-        rows.push({ kind: "single", side: singles++ % 2 ? "right" : "left", items: [p] });
-      }
-    } else {
-      const n = landscapes++;
-      const full = n % 2 === 0 && p.width >= FULL_WIDTH_MIN;
-      rows.push(full ? { kind: "full", items: [p] } : { kind: "wide", side: n % 4 === 1 ? "right" : "left", items: [p] });
-    }
-  }
-  return rows;
+const ROW_UNITS = 100;
+const GAP_UNITS = 3;
+
+function rowSpan(width: number, height: number): number {
+  return Math.round((ROW_UNITS * height) / width) + GAP_UNITS;
 }
 
-/** Below this width a photo is never shown full-width, so it isn't stretched on large screens. */
-const FULL_WIDTH_MIN = 1600;
+/** 2 columns on phones, 3 from 900px. Matches the page padding and the 1600px max width. */
+const SIZES = [
+  "(min-width: 1760px) 530px",
+  "(min-width: 1200px) calc(33.3vw - 57px)",
+  "(min-width: 900px) calc(33.3vw - 35px)",
+  "(min-width: 768px) calc(50vw - 51px)",
+  "calc(50vw - 23px)",
+].join(", ");
 
-const FRACTION = { full: 1, wide: 0.67, single: 0.42, pairLarge: 0.58, pairSmall: 0.34 };
+const largest = (p: Photo) => `${p.src}-${p.widths[p.widths.length - 1]}.webp`;
 
 export function Gallery({ photos, title }: { photos: Photo[]; title: string }) {
-  let n = 0;
-  const figure = (photo: Photo, fraction: number, extra = "") => {
-    n += 1;
-    const caption = photo.caption;
-    const alt = caption ? `${caption} — ${title} by ${site.name}` : `${title} photograph ${n} by ${site.name}`;
-    return (
-      <figure className={`plate ${extra}`} key={photo.id}>
-        {/* The first photo is on the first screen: load it straight away. */}
-        <Picture photo={photo} alt={alt} sizes={sizesFor(fraction)} priority={n === 1} />
-        <figcaption>
-          <span className="label">{plate(n)}</span>
-        </figcaption>
-      </figure>
-    );
-  };
+  const alt = (photo: Photo, i: number) =>
+    photo.caption ? `${photo.caption} — ${title} by ${site.name}` : `${title} photograph ${i + 1} by ${site.name}`;
+
+  const lightboxPhotos: LightboxPhoto[] = photos.map((p, i) => ({
+    src: p.src,
+    widths: p.widths,
+    width: p.width,
+    height: p.height,
+    alt: alt(p, i),
+  }));
 
   return (
     <div className="gallery">
-      {buildRows(photos).map((row, i) => {
-        switch (row.kind) {
-          case "full":
-            return (
-              <div className="row row--full" key={i}>
-                {figure(row.items[0], FRACTION.full)}
-              </div>
-            );
-          case "wide":
-            return (
-              <div className={`row row--wide row--${row.side}`} key={i}>
-                {figure(row.items[0], FRACTION.wide)}
-              </div>
-            );
-          case "single":
-            return (
-              <div className={`row row--single row--${row.side}`} key={i}>
-                {figure(row.items[0], FRACTION.single)}
-              </div>
-            );
-          case "pair":
-            return (
-              <div className={`row row--pair${row.flip ? " row--flip" : ""}`} key={i}>
-                {figure(row.items[0], row.flip ? FRACTION.pairSmall : FRACTION.pairLarge, "plate--a")}
-                {figure(row.items[1], row.flip ? FRACTION.pairLarge : FRACTION.pairSmall, "plate--b")}
-              </div>
-            );
-        }
-      })}
+      <Lightbox photos={lightboxPhotos} title={title}>
+        <ul className="grid">
+          {photos.map((photo, i) => (
+            <li
+              key={photo.id}
+              className="grid__item"
+              style={{ "--span": rowSpan(photo.width, photo.height) } as CSSProperties}
+            >
+              {/* Opens the lightbox; without JavaScript it opens the full-size image. */}
+              <a href={largest(photo)} data-index={i}>
+                {/* The first row is on the first screen: load it straight away. */}
+                <Picture photo={photo} alt={alt(photo, i)} sizes={SIZES} priority={i < 3} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </Lightbox>
     </div>
   );
 }

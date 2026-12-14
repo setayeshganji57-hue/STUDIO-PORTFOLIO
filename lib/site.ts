@@ -30,10 +30,6 @@ export function roman(n: number): string {
   return ROMAN[n - 1] ?? String(n);
 }
 
-export function plate(n: number): string {
-  return `Pl. ${String(n).padStart(2, "0")}`;
-}
-
 /** "41.9028° N · 12.4964° E" */
 export function coordinates(): string {
   const { latitude, longitude } = site.location;

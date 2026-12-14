@@ -7,7 +7,7 @@ import { Picture } from "@/components/Picture";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `About ${site.legalName} — background, career and way of working. ${site.location.line}.`,
+  description: `About ${site.legalName} — background, experience and way of working. ${site.location.line}.`,
   alternates: { canonical: "/about" },
 };
 
@@ -23,7 +23,7 @@ export default function AboutPage() {
       <div className="about__body">
         {portrait && (
           <figure className="about__portrait">
-            <Picture photo={portrait} alt={`Portrait of the photographer, ${site.legalName}`} sizes={sizesFor(0.42)} />
+            <Picture photo={portrait} alt={`Portrait of ${site.founder}, founder of ${site.name}`} sizes={sizesFor(0.42)} />
             <figcaption className="label">{site.location.line}</figcaption>
           </figure>
         )}

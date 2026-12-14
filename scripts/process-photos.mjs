@@ -1,4 +1,4 @@
-// Turns full-size photos in /photos/<folder>/ into web-ready images.
+// Turns full-size photos in /photos/<category>/<project>/ into web-ready images.
 //
 // For every photo it writes AVIF + WebP files at several widths into
 // public/_img/, a tiny blurred preview, and records everything in
@@ -41,10 +41,18 @@ const SETTINGS_KEY = JSON.stringify(SETTINGS);
 
 const exists = (p) => fs.access(p).then(() => true, () => false);
 
-async function listFolders() {
-  if (!(await exists(PHOTOS_DIR))) return [];
-  const entries = await fs.readdir(PHOTOS_DIR, { withFileTypes: true });
-  return naturalSort(entries.filter((e) => e.isDirectory() && !e.name.startsWith(".")).map((e) => e.name));
+/** Every folder under /photos that directly contains images, e.g. "hotels-travel/villa-bellevue". */
+async function listFolders(dir = PHOTOS_DIR, prefix = "") {
+  if (!(await exists(dir))) return [];
+  const entries = await fs.readdir(dir, { withFileTypes: true });
+  const found = [];
+  if (prefix && entries.some((e) => e.isFile() && IMAGE_EXTENSIONS.has(path.extname(e.name).toLowerCase()))) {
+    found.push(prefix);
+  }
+  for (const e of naturalSort(entries.filter((e) => e.isDirectory() && !e.name.startsWith(".")).map((e) => e.name))) {
+    found.push(...(await listFolders(path.join(dir, e), prefix ? `${prefix}/${e}` : e)));
+  }
+  return found;
 }
 
 async function listPhotos(folder) {
@@ -127,7 +135,7 @@ async function main() {
   for (const folder of await listFolders()) {
     const files = await listPhotos(folder);
     const photos = [];
-    const webFolder = slugify(folder);
+    const webFolder = folder.split("/").map(slugify).join("/");
     const seen = new Set();
 
     for (const [index, name] of files.entries()) {
@@ -155,8 +163,9 @@ async function main() {
         }
         if (index === 0) {
           await fs.mkdir(path.join(OUT_DIR, "og"), { recursive: true });
-          await fs.copyFile(path.join(dir, "og.jpg"), path.join(OUT_DIR, "og", `${webFolder}-${hash}.jpg`));
-          manifest.og[folder] = `/_img/og/${webFolder}-${hash}.jpg`;
+          const ogName = `${webFolder.replace(/\//g, "--")}-${hash}.jpg`;
+          await fs.copyFile(path.join(dir, "og.jpg"), path.join(OUT_DIR, "og", ogName));
+          manifest.og[folder] = `/_img/og/${ogName}`;
         }
 
         photos.push({

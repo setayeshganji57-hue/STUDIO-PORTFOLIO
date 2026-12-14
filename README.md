@@ -1,4 +1,4 @@
-# SG Studio — photography portfolio
+# SS Studio — photography portfolio
 
 Next.js (App Router) + TypeScript. Static, fast, image-first.
 Deployed on Vercel: every push to `main` goes live automatically.
@@ -7,32 +7,38 @@ Deployed on Vercel: every push to `main` goes live automatically.
 
 ## Add photos
 
+Photos are grouped by **category → project**. Each project gets its own page
+(`/work/<category>/<project>`); the category page lists its projects.
+
 1. Export your photos as **JPG, about 3000px on the long side, quality ~85** (1–2 MB each).
-2. Drop them into the category folder:
+2. Drop them into the project's folder:
 
    ```
    photos/
      hotels-travel/
-     portraits/
-     weddings-events/
-     food-beverage/
+       villa-bellevue/
+       terme-olimia/
+     brands-products/
+       adidas-originals/
+     …
      about/            ← the photo on the About page
    ```
 
-3. Commit and push. That's it.
+3. For a **new project**, also add it to the category's `projects` list in
+   `site.config.ts` (see below).
+4. Commit and push. That's it.
 
 **Order** follows the file name, so start names with a number: `01-…`, `02-…`, `10-…`.
 
-**Captions and alt text** come from the file name, minus the number:
-`03-amalfi-terrace-at-dusk.jpg` → *Pl. 03 — Amalfi terrace at dusk*.
-Descriptive names help search engines and screen readers.
+**Alt text** comes from the file name, minus the number:
+`03-amalfi-terrace-at-dusk.jpg` → *Amalfi terrace at dusk*. Descriptive names help
+search engines and screen readers. Under each photo the site shows only its plate number.
 
 **Layout** is automatic: wide photos alternate full-width and two-thirds; two tall
 photos in a row become a spread. Try different orders to change the rhythm.
 
-**Remove a photo** by deleting the file. **The placeholders** are the files named
-`NN-placeholder-*.jpg` — delete them when you add your own (and update `home.hero`
-and `about.portrait` in `site.config.ts` to point at your files).
+**Remove a photo** by deleting the file. If it was a cover or part of the opening
+sequence, point `cover` / `home.hero` in `site.config.ts` at another file.
 
 ### What happens to the photos
 
@@ -41,7 +47,7 @@ and `about.portrait` in `site.config.ts` to point at your files).
 
 - AVIF and WebP versions at 480, 800, 1200, 1600, 2000 and 2560px wide (never upscaled),
 - a ~200-byte blurred preview shown while the photo loads,
-- a 1200×630 JPG for link previews (first photo of each folder).
+- a 1200×630 JPG for link previews (first photo of each project).
 
 Browsers pick the right size through `srcset`/`sizes`, so a phone never downloads a
 desktop file. Everything below the first screen is lazy-loaded. Results are cached
@@ -68,21 +74,35 @@ Everything lives in **`site.config.ts`**:
 Values in `[BRACKETS]` are placeholders. Until they're replaced, they show as
 plain text (no broken links) and are left out of the search-engine data.
 
-Once you have a custom domain, set `site.url` (e.g. `"https://sgstudio.it"`).
+Once you have a custom domain, set `site.url` (e.g. `"https://ssstudio.it"`).
 
 ---
 
-## Change categories
+## Change categories and projects
 
-Edit the `categories` list in `site.config.ts`:
+Edit the `categories` list in `site.config.ts`. Each category has a list of projects:
 
 ```ts
-{ slug: "portraits", folder: "portraits", title: "Portraits", intro: "…", seoDescription: "…" },
+{
+  slug: "hotels-travel", folder: "hotels-travel", title: "Hotels & Travel",
+  cover: "villa-bellevue/34-reading-under-parasols",   // Home page image
+  intro: "…", seoDescription: "…",
+  projects: [
+    {
+      slug: "villa-bellevue",          // web address and folder name
+      title: "Villa Bellevue",
+      client: "Hotel", location: "Slovenia", year: 2021,   // optional
+      intro: "…",
+      cover: "34-terrace-red-parasol-sea-view",            // image on the category page
+    },
+  ],
+},
 ```
 
-- **Rename**: change `title` (and `slug` if you want a new web address).
-- **Add**: add an entry and create `photos/<folder>/`.
-- **Remove**: delete the entry (and its folder if you like).
+- **Add a project**: add an entry to `projects` and create `photos/<category>/<project slug>/`.
+- **Reorder projects**: change their order in the list.
+- **Rename**: change `title` (and `slug` + the folder name if you want a new web address).
+- **Add / remove a category**: add or delete the entry and its folder.
 
 Header, mobile menu, footer, Home index, sitemap and pages all update automatically.
 
@@ -104,6 +124,6 @@ Node 20.9 or newer.
 
 - Type: Cormorant Garamond (display) + Inter Tight (text), self-hosted via `next/font`.
 - Colours: paper `#FAF8F4`, ink `#171615`, muted `#6B665F`, hairline `#E4DFD7`, terracotta accent `#9C4E34`.
-- Details: plate numbers on every photo (*Pl. 01*), Roman-numeral categories,
+- Details: plate numbers on every photo (*Pl. 01*), Roman-numeral categories, numbered projects,
   Rome's live local time in the header, the studio's coordinates in the footer.
 - All styling is in `app/globals.css`.

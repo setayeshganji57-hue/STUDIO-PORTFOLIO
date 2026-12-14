@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { categories, home, site } from "@/site.config";
-import { photoById, photosIn } from "@/lib/photos";
+import { photoById, projectCover } from "@/lib/photos";
 import { links, roman } from "@/lib/site";
 import { sizesFor } from "@/lib/sizes";
 import { Picture } from "@/components/Picture";
@@ -47,8 +47,8 @@ export default function HomePage() {
         </h2>
         <ul className="index__grid" style={{ "--cols": Math.min(categories.length, 5) } as React.CSSProperties}>
           {categories.map((c, i) => {
-            const photos = photosIn(c.folder);
-            const cover = photoById(c.cover) ?? photos.find((p) => p.orientation === "portrait") ?? photos[0];
+            const cover = photoById(`${c.folder}/${c.cover}`) ?? (c.projects[0] && projectCover(c, c.projects[0]));
+            const count = c.projects.length;
             return (
               <li key={c.slug}>
                 <Link href={`/work/${c.slug}`} className="index__item">
@@ -65,7 +65,9 @@ export default function HomePage() {
                     <span className="numeral">{roman(i + 1)}</span>
                     {c.title}
                   </span>
-                  <span className="label index__count">{photos.length} photographs</span>
+                  <span className="label index__count">
+                    {count} {count === 1 ? "project" : "projects"}
+                  </span>
                 </Link>
               </li>
             );

@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { categories, site } from "@/site.config";
-import { ogImageFor, photosIn } from "@/lib/photos";
-import { roman } from "@/lib/site";
-import { Gallery } from "@/components/Gallery";
+import { categoryPhotoCount, ogImageFor, projectCover, projectFolder, projectPhotos } from "@/lib/photos";
+import { projectMeta, roman } from "@/lib/site";
+import { Picture } from "@/components/Picture";
 
 type Params = { params: Promise<{ slug: string }> };
 
@@ -18,7 +18,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const category = categories.find((c) => c.slug === slug);
   if (!category) return {};
-  const og = ogImageFor(category.folder);
+  const first = category.projects[0];
+  const og = first && ogImageFor(projectFolder(category, first));
   return {
     title: `${category.title} photography in Rome & Europe`,
     description: category.seoDescription,
@@ -38,7 +39,8 @@ export default async function CategoryPage({ params }: Params) {
   if (index === -1) notFound();
   const category = categories[index];
   const next = categories[(index + 1) % categories.length];
-  const photos = photosIn(category.folder);
+  const projects = category.projects;
+  const photoCount = categoryPhotoCount(category);
 
   return (
     <article className="category">
@@ -49,12 +51,40 @@ export default async function CategoryPage({ params }: Params) {
         <h1 className="display">{category.title}</h1>
         <p className="page-head__intro">{category.intro}</p>
         <p className="label page-head__count">
-          {photos.length} photographs · {site.location.short}
+          {projects.length} {projects.length === 1 ? "project" : "projects"} · {photoCount} photographs
         </p>
       </header>
 
-      {photos.length > 0 ? (
-        <Gallery photos={photos} title={category.title} />
+      {projects.length > 0 ? (
+        <ul className="projects">
+          {projects.map((project, i) => {
+            const cover = projectCover(category, project);
+            const count = projectPhotos(category, project).length;
+            const meta = projectMeta(project);
+            return (
+              <li key={project.slug}>
+                <Link href={`/work/${category.slug}/${project.slug}`} className="project-card">
+                  <span className="project-card__image">
+                    {cover && (
+                      <Picture
+                        photo={cover}
+                        alt=""
+                        priority={i === 0}
+                        sizes="(min-width: 768px) calc((min(100vw, 1760px) - 120px) / 2), calc(100vw - 40px)"
+                      />
+                    )}
+                  </span>
+                  <span className="project-card__text">
+                    <span className="numeral">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="project-card__title">{project.title}</span>
+                    {meta && <span className="label">{meta}</span>}
+                    <span className="label project-card__count">{count} photographs</span>
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
       ) : (
         <p className="empty">New work coming soon.</p>
       )}

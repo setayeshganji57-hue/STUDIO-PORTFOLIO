@@ -39,3 +39,8 @@ export function coordinates(): string {
   const { latitude, longitude } = site.location;
   return `${Math.abs(latitude).toFixed(4)}° ${latitude >= 0 ? "N" : "S"} · ${Math.abs(longitude).toFixed(4)}° ${longitude >= 0 ? "E" : "W"}`;
 }
+
+/** "Hotel · Slovenia · 2021" — only the parts that are filled in. */
+export function projectMeta(project: { client?: string; location?: string; year?: number }): string {
+  return [project.client, project.location, project.year].filter(Boolean).join(" · ");
+}

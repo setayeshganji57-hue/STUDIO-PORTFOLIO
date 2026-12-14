@@ -34,7 +34,7 @@ export function Footer() {
           {coordinates()} — {site.location.short}
         </p>
         <p className="label">
-          © {year} {site.legalName}. All photographs © {site.name}.
+          © {year} {site.legalName}. All rights reserved.
         </p>
       </div>
     </footer>

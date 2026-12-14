@@ -6,10 +6,12 @@
  */
 
 export const site = {
-  /** Short wordmark used in the header. */
-  name: "SG Studio",
-  /** Full name used in the footer, page titles and search results. */
-  legalName: "Satish Ganji Studio",
+  /** Wordmark used in the header, footer, page titles and search results. */
+  name: "SS Studio",
+  /** Full business name, if different from the wordmark. */
+  legalName: "SS Studio",
+  /** Founder, shown on the About page and in search-engine data. */
+  founder: "Seta Shah",
   /** Used for search engines and link previews. */
   description:
     "Photography studio based in Rome, available across Europe. Hotels & travel, portraits, weddings & events, food & beverage.",
@@ -38,56 +40,171 @@ export const site = {
 } as const;
 
 /**
- * CATEGORIES — rename, reorder, add or remove here. Nothing else to touch.
+ * CATEGORIES AND PROJECTS — rename, reorder, add or remove here. Nothing else to touch.
  *
- * slug   → the web address: /work/<slug>
- * folder → the folder your photos live in: /photos/<folder>/
- * title  → the name shown on the site
- * cover  → the photo shown for this category on the Home page:
- *          "<folder>/<file name without .jpg>"
+ * Photos live in one folder per project: /photos/<category folder>/<project slug>/
+ *
+ * Category
+ *   slug   → the web address: /work/<slug>
+ *   folder → the category folder inside /photos
+ *   cover  → the photo shown for this category on the Home page:
+ *            "<project slug>/<file name without .jpg>"
+ * Project
+ *   slug   → the web address /work/<category slug>/<project slug>, and the folder name
+ *   cover  → the photo shown on the category page: "<file name without .jpg>"
+ *   client, location, year → optional; leave out anything you don't want shown
  */
-export const categories = [
+export type Project = {
+  slug: string;
+  title: string;
+  /** What kind of client or job this was, e.g. "Hotel" or "Footwear campaign". */
+  client?: string;
+  location?: string;
+  year?: number;
+  intro: string;
+  cover: string;
+};
+
+export type Category = {
+  slug: string;
+  folder: string;
+  cover: string;
+  title: string;
+  intro: string;
+  seoDescription: string;
+  projects: Project[];
+};
+
+export const categories: Category[] = [
   {
     slug: "hotels-travel",
     folder: "hotels-travel",
-    cover: "hotels-travel/34-reading-under-parasols",
+    cover: "villa-bellevue/34-reading-under-parasols",
     title: "Hotels & Travel",
     intro: "Places made to be remembered — rooms, light and the quiet hours between arrivals.",
     seoDescription: "Hotel and travel photography from Rome, for hotels and destinations across Europe.",
+    projects: [
+      {
+        slug: "villa-bellevue",
+        title: "Villa Bellevue",
+        client: "Hotel",
+        location: "Slovenia",
+        year: 2021,
+        intro: "A seaside hotel seen through a guest's day — terraces, the spa and the long view over the town.",
+        cover: "34-terrace-red-parasol-sea-view",
+      },
+      {
+        slug: "terme-olimia",
+        title: "Terme Olimia",
+        client: "Thermal spa resort",
+        location: "Slovenia",
+        year: 2021,
+        intro: "Thermal pools, sauna rituals and sound therapy — the rhythm of a wellness resort from above and up close.",
+        cover: "57-couple-in-steaming-thermal-pool",
+      },
+      {
+        slug: "gostisce-irsic",
+        title: "Gostišče Iršič",
+        client: "Hotel",
+        location: "Slovenia",
+        year: 2021,
+        intro: "Rooms, courtyard and slow mornings at a family-run guesthouse.",
+        cover: "17-couple-breakfast-in-bed-cheese-board",
+      },
+    ],
   },
   {
     slug: "portraits",
     folder: "portraits",
-    cover: "portraits/13-senior-woman-resistance-band-exercise",
+    cover: "domdoma/13-senior-woman-resistance-band-exercise",
     title: "Portraits",
     intro: "Unhurried portraits, made with patience and natural light.",
     seoDescription: "Portrait photography in Rome and across Europe, for individuals, artists and brands.",
+    projects: [
+      {
+        slug: "domdoma",
+        title: "DomDoma",
+        client: "Retirement home",
+        location: "Slovenia",
+        year: 2021,
+        intro: "Residents and caregivers at a retirement home — everyday care, games and small moments of warmth.",
+        cover: "12-smiling-senior-woman-board-game",
+      },
+    ],
   },
   {
     slug: "weddings-events",
     folder: "weddings-events",
-    cover: "weddings-events/39-event-table-flowers-detail",
+    cover: "celebrations/39-event-table-flowers-detail",
     title: "Weddings & Events",
     intro: "Celebrations as they really felt — documented quietly, edited with care.",
     seoDescription: "Wedding and event photography in Rome, Italy and across Europe.",
+    projects: [
+      {
+        slug: "celebrations",
+        title: "Selected celebrations",
+        intro: "A wedding ceremony and a banquet table — the people and the details of the day.",
+        cover: "63-bride-and-groom-at-ceremony",
+      },
+    ],
   },
   {
     slug: "food-beverage",
     folder: "food-beverage",
-    cover: "food-beverage/18-chef-plating-dish",
+    cover: "gostisce-irsic/18-chef-plating-dish",
     title: "Food & Beverage",
     intro: "Kitchens, tables and bars — the craft behind every plate and glass.",
     seoDescription: "Food, restaurant and bar photography in Rome and across Europe.",
+    projects: [
+      {
+        slug: "gostisce-irsic",
+        title: "Gostišče Iršič",
+        client: "Restaurant",
+        location: "Slovenia",
+        year: 2021,
+        intro: "From the kitchen pass to the table — a tasting menu, course by course.",
+        cover: "22-octopus-salad-red-wine",
+      },
+    ],
   },
   {
     slug: "brands-products",
     folder: "brands-products",
-    cover: "brands-products/27-man-in-yellow-shirt-on-sculpture",
+    cover: "adidas-originals/27-man-in-yellow-shirt-on-sculpture",
     title: "Brands & Products",
     intro: "Campaigns and still life for brands — the product, its people and the place it belongs.",
     seoDescription: "Brand campaign and product photography in Rome and across Europe, for fashion, lifestyle and design brands.",
+    projects: [
+      {
+        slug: "adidas-originals",
+        title: "adidas Originals",
+        client: "Footwear campaign",
+        location: "Amsterdam",
+        year: 2022,
+        intro: "Sneakers on the court and in the street — a campaign shot around Amsterdam.",
+        cover: "26-red-track-jacket-sneakers-by-wall",
+      },
+      {
+        slug: "napsie",
+        title: "Napsie",
+        client: "Outdoor brand campaign",
+        location: "Slovenia",
+        year: 2021,
+        intro: "Camper vans, tents and campfires — outdoor sleeping gear, photographed where it is used.",
+        cover: "08-camper-van-campfire-sunset",
+      },
+      {
+        slug: "extre",
+        title: "Extré",
+        client: "Fashion brand",
+        location: "Slovenia",
+        year: 2021,
+        intro: "Bags and outerwear on location and in the studio.",
+        cover: "39-yellow-sweater-steps-with-bicycle",
+      },
+    ],
   },
-] as const;
+];
 
 /** HOME PAGE text and opening images. */
 export const home = {
@@ -95,45 +212,46 @@ export const home = {
   cta: "Enquire about a commission",
   workHeading: "Selected work",
   closingHeading: "Planning something in Rome — or anywhere in Europe?",
-  closingText: "Tell me about the place, the date and what you have in mind. I'll reply with ideas, availability and a quote.",
+  closingText: "Tell us about the place, the date and what you have in mind. We'll reply with ideas, availability and a quote.",
   /**
    * Opening sequence. Each slide pairs a wide photo (desktop) with a tall one
-   * (phone). Write them as "<folder>/<file name without .jpg>".
+   * (phone). Write them as "<category folder>/<project slug>/<file name without .jpg>".
    * The first slide loads first, so pick your strongest image.
    */
   hero: [
-    { wide: "hotels-travel/34-terrace-red-parasol-sea-view", tall: "hotels-travel/34-reading-under-parasols" },
-    { wide: "food-beverage/22-octopus-salad-red-wine", tall: "food-beverage/18-chef-plating-dish" },
-    { wide: "weddings-events/63-bride-and-groom-at-ceremony", tall: "weddings-events/39-event-table-flowers-detail" },
-    { wide: "hotels-travel/08-camper-van-campfire-sunset", tall: "brands-products/26-red-track-jacket-sneakers-by-wall" },
+    { wide: "hotels-travel/villa-bellevue/34-terrace-red-parasol-sea-view", tall: "hotels-travel/villa-bellevue/34-reading-under-parasols" },
+    { wide: "food-beverage/gostisce-irsic/22-octopus-salad-red-wine", tall: "food-beverage/gostisce-irsic/18-chef-plating-dish" },
+    { wide: "weddings-events/celebrations/63-bride-and-groom-at-ceremony", tall: "weddings-events/celebrations/39-event-table-flowers-detail" },
+    { wide: "brands-products/napsie/08-camper-van-campfire-sunset", tall: "brands-products/adidas-originals/26-red-track-jacket-sneakers-by-wall" },
   ],
 } as const;
 
 /** ABOUT PAGE text. Each string is one paragraph. */
 export const about = {
   heading: "About the studio",
-  lead: "[A one-sentence introduction — who you are and what you photograph.]",
+  lead: "SS Studio is a photography studio based in Rome, making images for hotels, restaurants, brands and the people behind them — across Europe and beyond.",
   /** Photo shown on the About page: "<folder>/<file name without .jpg>". */
   portrait: "about/01-placeholder-portrait",
   sections: [
     {
       title: "Background",
       paragraphs: [
-        "[Where you come from, how you started in photography, and how your years as a graphic designer shape the way you compose and edit.]",
-        "[A second paragraph: influences, training, what draws you to light, places and people.]",
+        "SS Studio was founded by photographer Seta Shah, whose eye was first trained in graphic design. That grounding in composition, colour and layout still shapes every frame we make: images built with intention, balanced on the page, and made to work wherever they appear — a website, a brochure, a campaign or a feed.",
+        "Over eight years, that eye has travelled. From Dubai to Amsterdam, from Scotland to Italy, and through cities around the world, we have learned to read a new place quickly — its light, its pace, and the people who give it character.",
       ],
     },
     {
-      title: "Career",
+      title: "Experience",
       paragraphs: [
-        "[Selected clients, hotels, publications or exhibitions. Keep it short — two or three names say more than a long list.]",
+        "More than forty commercial projects have taken us into thermal spa resorts and seaside hotels, restaurant kitchens, fashion and footwear campaigns, care homes and celebrations. Recent work includes Terme Olimia, Villa Bellevue and adidas Originals.",
+        "Every brief asks for something different. What stays the same is the approach: careful preparation, a calm presence on set, and photographs that show a place honestly — at its very best.",
       ],
     },
     {
-      title: "How I work",
+      title: "How we work",
       paragraphs: [
-        "[Your process from first message to final delivery: a conversation, a shot list or a scouting visit, the shoot, the edit and the delivery timeline.]",
-        "[What clients can expect: how many images, file formats, usage rights, and travel within Europe.]",
+        "Every commission begins with a conversation. We learn about your space, your guests and what the images need to do, then shape a clear plan — a shot list, a schedule and, where it helps, a visit beforehand.",
+        "On the day, we work quietly around your team and your guests. Afterwards every image is edited by hand for a consistent finish across the whole set, ready for web, print and social media. Based in Rome, we travel throughout Italy and Europe — and further when a project calls for it.",
       ],
     },
   ],
@@ -141,7 +259,6 @@ export const about = {
 
 export const contact = {
   heading: "Let's work together",
-  lead: "For commissions, availability and rates, write or call — I reply within two working days.",
+  lead: "For commissions, availability and rates, write or call — we reply within two working days.",
 } as const;
 
-export type Category = (typeof categories)[number];

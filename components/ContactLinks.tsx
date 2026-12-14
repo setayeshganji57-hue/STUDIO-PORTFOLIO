@@ -1,7 +1,7 @@
 import { site } from "@/site.config";
 import { instagramHandle, links } from "@/lib/site";
 
-/** Email, phone, WhatsApp and Instagram. Placeholders show as plain text. */
+/** Email, phone, WhatsApp and Instagram — only the ones filled in on site.config.ts. */
 export function ContactLinks({ className }: { className?: string }) {
   const rows: { label: string; value: string; href: string | null; external?: boolean }[] = [
     { label: "Email", value: site.email, href: links.email },
@@ -11,20 +11,18 @@ export function ContactLinks({ className }: { className?: string }) {
   ];
   return (
     <dl className={className}>
-      {rows.map((row) => (
-        <div key={row.label}>
-          <dt className="label">{row.label}</dt>
-          <dd>
-            {row.href ? (
+      {rows.map((row) =>
+        row.href ? (
+          <div key={row.label}>
+            <dt className="label">{row.label}</dt>
+            <dd>
               <a href={row.href} {...(row.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
                 {row.value}
               </a>
-            ) : (
-              <span>{row.label === "WhatsApp" ? site.whatsapp : row.value}</span>
-            )}
-          </dd>
-        </div>
-      ))}
+            </dd>
+          </div>
+        ) : null,
+      )}
     </dl>
   );
 }

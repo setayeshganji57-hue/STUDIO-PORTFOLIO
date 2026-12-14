@@ -8,8 +8,8 @@ import { HeroSequence } from "@/components/HeroSequence";
 
 const TALL_VIEWPORT = "(max-aspect-ratio: 1/1)";
 
-/** Columns of the work index on wide screens: one row up to five, otherwise even rows. */
-const indexColumns = categories.length <= 5 ? categories.length : categories.length % 3 === 0 ? 3 : 4;
+/** Columns of the work index on wide screens: one row up to six, otherwise even rows. */
+const indexColumns = categories.length <= 6 ? categories.length : categories.length % 3 === 0 ? 3 : 4;
 
 export default function HomePage() {
   const slides = home.hero

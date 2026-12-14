@@ -6,7 +6,7 @@ import { RomeClock } from "@/components/RomeClock";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Commission ${site.legalName}. ${site.location.line}. Email, phone, WhatsApp and Instagram.`,
+  description: `Commission ${site.legalName}. ${site.location.line}. Email, phone and WhatsApp.`,
   alternates: { canonical: "/contact" },
 };
 

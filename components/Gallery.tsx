@@ -55,7 +55,6 @@ export function Gallery({ photos, title }: { photos: Photo[]; title: string }) {
         <Picture photo={photo} alt={alt} sizes={sizesFor(fraction)} priority={n === 1} />
         <figcaption>
           <span className="label">{plate(n)}</span>
-          {caption && <span className="plate__caption">{caption}</span>}
         </figcaption>
       </figure>
     );

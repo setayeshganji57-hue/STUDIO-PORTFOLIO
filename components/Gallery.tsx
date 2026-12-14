@@ -31,11 +31,15 @@ export function buildRows(photos: Photo[]): Row[] {
       }
     } else {
       const n = landscapes++;
-      rows.push(n % 2 === 0 ? { kind: "full", items: [p] } : { kind: "wide", side: n % 4 === 1 ? "right" : "left", items: [p] });
+      const full = n % 2 === 0 && p.width >= FULL_WIDTH_MIN;
+      rows.push(full ? { kind: "full", items: [p] } : { kind: "wide", side: n % 4 === 1 ? "right" : "left", items: [p] });
     }
   }
   return rows;
 }
+
+/** Below this width a photo is never shown full-width, so it isn't stretched on large screens. */
+const FULL_WIDTH_MIN = 1600;
 
 const FRACTION = { full: 1, wide: 0.67, single: 0.42, pairLarge: 0.58, pairSmall: 0.34 };
 

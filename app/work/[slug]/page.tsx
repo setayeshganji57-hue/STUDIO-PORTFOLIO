@@ -70,7 +70,7 @@ export default async function CategoryPage({ params }: Params) {
                         photo={cover}
                         alt=""
                         priority={i === 0}
-                        sizes="(min-width: 1760px) 520px, (min-width: 1200px) calc(33.3vw - 69px), (min-width: 1100px) calc(33.3vw - 48px), (min-width: 768px) calc(50vw - 60px), calc(100vw - 40px)"
+                        sizes="(min-width: 1760px) 520px, (min-width: 1200px) calc(33.3vw - 69px), (min-width: 1100px) calc(33.3vw - 48px), (min-width: 768px) calc(50vw - 58px), calc(50vw - 26px)"
                       />
                     )}
                   </span>

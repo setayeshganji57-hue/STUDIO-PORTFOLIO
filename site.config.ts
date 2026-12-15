@@ -19,12 +19,13 @@ export const site = {
   /** The live address of the site, no trailing slash. Vercel sets one automatically if left empty. */
   url: "" as string,
 
-  email: "[EMAIL]",
+  email: "seta.shah.studio@gmail.com",
   /** Written the way you want it displayed, e.g. "+39 333 123 4567". */
-  phone: "[PHONE]",
+  phone: "+39 351 855 7278",
   /** WhatsApp number in international format; leave as phone if it's the same. */
-  whatsapp: "[PHONE]",
-  instagram: "[INSTAGRAM URL]",
+  whatsapp: "+39 351 855 7278",
+  /** Full profile address, e.g. "https://instagram.com/name". Leave empty to hide it. */
+  instagram: "" as string,
 
   location: {
     city: "Rome",
@@ -359,10 +360,10 @@ export const home = {
    * The first slide loads first, so pick your strongest image.
    */
   hero: [
-    { wide: "hotels-travel/villa-bellevue/34-terrace-red-parasol-sea-view", tall: "hotels-travel/villa-bellevue/34-reading-under-parasols" },
-    { wide: "food-beverage/gostisce-irsic/22-octopus-salad-red-wine", tall: "food-beverage/gostisce-irsic/18-chef-plating-dish" },
-    { wide: "weddings-events/rose-gianluca/082-bride-and-groom-at-ceremony", tall: "weddings-events/zala-gregor/069-event-table-flowers-detail" },
-    { wide: "brands-products/napsie/08-camper-van-campfire-sunset", tall: "brands-products/adidas-originals/26-red-track-jacket-sneakers-by-wall" },
+    { wide: "hotels-travel/thurstan-zetter-bloomsbury/10-four-poster-bed-and-yellow-armchair", tall: "hotels-travel/thurstan-zetter-bloomsbury/07-bedside-lamp-at-dusk" },
+    { wide: "hotels-travel/the-wild-rabbit/12-roast-duck-and-red-wine", tall: "hotels-travel/the-wild-rabbit/21-fish-in-copper-pan" },
+    { wide: "brands-products/antler/08-suitcases-in-rowing-boat", tall: "brands-products/antler/13-corridor-with-suitcase" },
+    { wide: "hotels-travel/the-wild-rabbit/01-stone-facade-with-wisteria", tall: "hotels-travel/thurstan-zetter-bloomsbury/14-entrance-steps-and-front-door" },
   ],
 } as const;
 

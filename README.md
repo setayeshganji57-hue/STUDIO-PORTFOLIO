@@ -78,8 +78,8 @@ Everything lives in **`site.config.ts`**:
 | About page | `about` |
 | Contact page heading | `contact` |
 
-Values in `[BRACKETS]` are placeholders. Until they're replaced, they show as
-plain text (no broken links) and are left out of the search-engine data.
+Any contact detail left empty (Instagram, for now) is hidden everywhere —
+header, footer, Contact page and search-engine data. Fill it in and it appears.
 
 Once you have a custom domain, set `site.url` (e.g. `"https://ssstudio.it"`).
 

@@ -374,6 +374,20 @@ export const about = {
   lead: "SS Studio is a photography studio founded in Rome in 2014. Led by photographer Seta Shah, our small team makes images for hotels, restaurants, brands and the people behind them — across Europe and beyond.",
   /** Photo shown on the About page: "<folder>/<file name without .jpg>". */
   portrait: "about/02-photographer-with-camera-black-and-white",
+  /** Key figures shown next to the portrait. */
+  facts: [
+    { value: "2014", label: "Founded in Rome" },
+    { value: "4", label: "Photographers" },
+    { value: "40+", label: "Commercial projects" },
+    { value: "70+", label: "Weddings" },
+  ],
+  /** What the studio delivers, shown under the figures. */
+  services: ["Photography", "Video", "Motion & Reels", "Hand editing", "RAW files on request"],
+  /** Closing band at the end of the page. */
+  closing: {
+    heading: "Tell us about your project",
+    text: "The first call is free. We'll talk through your place, your dates and what the images need to do — and come back with a clear plan.",
+  },
   sections: [
     {
       title: "Background",

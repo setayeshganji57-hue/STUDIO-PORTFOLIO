@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { booking, contact, site } from "@/site.config";
-import { coordinates, isFilled, links } from "@/lib/site";
+import { isFilled, links } from "@/lib/site";
 import { BookCall } from "@/components/BookCall";
 import { ContactLinks } from "@/components/ContactLinks";
 import { RomeClock } from "@/components/RomeClock";
@@ -25,43 +25,50 @@ export default function ContactPage() {
         <p className="page-head__intro">{contact.lead}</p>
       </header>
       <div className="contact__body">
-        <div className="contact__primary">
-          {links.email ? (
-            <a href={links.email} className="contact__email">
-              {site.email}
-            </a>
-          ) : (
-            <span className="contact__email">{site.email}</span>
-          )}
-          <div className="contact__call">
-            <h2 className="label">{booking.label}</h2>
-            <p>{booking.note}</p>
+        <section className="contact__call" aria-labelledby="call-heading">
+          <h2 id="call-heading" className="contact__title">
+            {booking.label}
+          </h2>
+          <p className="contact__text">
+            {booking.note}
+            {!isFilled(booking.url) && " Send us a day and time that suits you, and we'll confirm."}
+          </p>
+          <p className="contact__actions">
             {isFilled(booking.url) ? (
               <BookCall />
             ) : (
               <>
-                <p className="contact__call-how">Send us a message with a day and time that suits you, and we&apos;ll confirm.</p>
-                <p className="contact__call-actions">
-                  {whatsapp && (
-                    <a href={whatsapp} className="cta" target="_blank" rel="noopener noreferrer">
-                      Book on WhatsApp
-                    </a>
-                  )}
-                  {email && (
-                    <a href={email} className="cta cta--quiet">
-                      Book by email
-                    </a>
-                  )}
-                </p>
+                {whatsapp && (
+                  <a href={whatsapp} className="cta" target="_blank" rel="noopener noreferrer">
+                    Book on WhatsApp
+                  </a>
+                )}
+                {email && (
+                  <a href={email} className="cta cta--outline">
+                    Book by email
+                  </a>
+                )}
               </>
             )}
-          </div>
-          <p className="contact__based">{site.location.line}</p>
-          <p className="label">
-            {coordinates()} · <RomeClock prefix="Local time in Rome" />
           </p>
-        </div>
-        <ContactLinks className="contact__list" />
+        </section>
+        <section className="contact__details" aria-labelledby="details-heading">
+          <h2 id="details-heading" className="contact__title">
+            Get in touch
+          </h2>
+          <ContactLinks className="contact__list">
+            <div>
+              <dt className="label">Studio</dt>
+              <dd>{site.location.line}</dd>
+            </div>
+            <div>
+              <dt className="label">Local time</dt>
+              <dd>
+                <RomeClock prefix="Rome" />
+              </dd>
+            </div>
+          </ContactLinks>
+        </section>
       </div>
     </article>
   );

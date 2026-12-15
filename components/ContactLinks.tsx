@@ -1,8 +1,9 @@
+import type { ReactNode } from "react";
 import { site } from "@/site.config";
 import { instagramHandle, links } from "@/lib/site";
 
 /** Email, phone, WhatsApp and Instagram — only the ones filled in on site.config.ts. */
-export function ContactLinks({ className }: { className?: string }) {
+export function ContactLinks({ className, children }: { className?: string; children?: ReactNode }) {
   const rows: { label: string; value: string; href: string | null; external?: boolean }[] = [
     { label: "Email", value: site.email, href: links.email },
     { label: "Phone", value: site.phone, href: links.phone },
@@ -23,6 +24,7 @@ export function ContactLinks({ className }: { className?: string }) {
           </div>
         ) : null,
       )}
+      {children}
     </dl>
   );
 }

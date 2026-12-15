@@ -379,14 +379,20 @@ export const about = {
       title: "Background",
       paragraphs: [
         "Seta Shah founded SS Studio in 2014. Her eye was first trained in graphic design, and she holds a master's degree in multimedia design from Sapienza University of Rome. That grounding in composition, colour and layout still shapes every frame we make: images built with intention, balanced on the page, and made to work wherever they appear — a website, a brochure, a campaign or a feed.",
-        "Since then, the studio has travelled. From Rome to London, Amsterdam and Dubai, and from Slovenia to Scotland and the English countryside, we have learned to read a new place quickly — its light, its pace, and the people who give it character.",
+        "Since then, the studio has travelled. From Rome to London, Amsterdam to Dubai, Slovenia to Scotland and the English countryside, we have learned to read a new place quickly — its light, its pace, and the people who give it character.",
       ],
     },
     {
       title: "The team",
       paragraphs: [
-        "SS Studio is a small team rather than a single photographer. Seta leads every project and takes most of the photographs herself; the rest of the team works alongside her when a shoot calls for more hands — larger events, interiors and campaigns.",
+        "SS Studio is a small team of four passionate professional photographers. Seta leads every project and takes most of the photographs herself, with the rest of the team alongside her when a shoot calls for more hands — larger events, interiors and campaigns.",
         "We don't bring the same kit to every job. Each project gets its own set of cameras and lenses, chosen for what it needs: light and discreet for a wedding or a busy restaurant service, more extensive for architecture, interiors and brand work.",
+      ],
+    },
+    {
+      title: "Beyond photographs",
+      paragraphs: [
+        "Every photograph is edited by hand for a consistent finish, and on request we also hand over the RAW files. We shoot video and motion too — short films and Reels for Instagram — so your whole visual identity can come from one studio, in one consistent style.",
       ],
     },
     {
@@ -408,7 +414,7 @@ export const about = {
 
 export const contact = {
   heading: "Let's work together",
-  lead: "The first conversation is always free. Tell us about your project and we'll find a time to talk — we reply within two working days.",
+  lead: "The first conversation is always free. Tell us about your project and we'll find a time to talk — we reply in less than two hours.",
 } as const;
 
 /**

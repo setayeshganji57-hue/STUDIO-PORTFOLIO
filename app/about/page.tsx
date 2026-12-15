@@ -28,23 +28,16 @@ export default function AboutPage() {
             <Picture
               photo={portrait}
               alt={`Portrait of ${site.founder}, founder of ${site.name}`}
-              sizes="(min-width: 1760px) 760px, (min-width: 900px) calc(50vw - 90px), calc(100vw - 40px)"
+              sizes="(min-width: 1760px) 1040px, (min-width: 900px) calc(66vw - 100px), calc(100vw - 40px)"
             />
             <figcaption className="label">
               {site.founder}, founder · {site.location.line}
             </figcaption>
           </figure>
         )}
-        <div className="about__facts">
-          <dl className="facts">
-            {about.facts.map((fact) => (
-              <div key={fact.label}>
-                <dt className="label">{fact.label}</dt>
-                <dd>{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
-          <ul className="services" aria-label="What we deliver">
+        <div className="about__deliver">
+          <h2 className="label">What we deliver</h2>
+          <ul className="services">
             {about.services.map((service) => (
               <li key={service}>{service}</li>
             ))}

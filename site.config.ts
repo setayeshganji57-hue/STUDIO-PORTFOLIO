@@ -270,7 +270,7 @@ export const categories: Category[] = [
   {
     slug: "brands-products",
     folder: "brands-products",
-    cover: "adidas-originals/27-man-in-yellow-shirt-on-sculpture",
+    cover: "antler/14-suitcase-by-armchair",
     title: "Brands & Products",
     intro: "Campaigns and still life for brands — the product, its people and the place it belongs.",
     seoDescription: "Brand campaign and product photography in Rome and across Europe, for fashion, lifestyle and design brands.",
@@ -373,15 +373,8 @@ export const about = {
   heading: "About the studio",
   lead: "SS Studio is a photography studio founded in Rome in 2014. Led by photographer Seta Shah, our small team makes images for hotels, restaurants, brands and the people behind them — across Europe and beyond.",
   /** Photo shown on the About page: "<folder>/<file name without .jpg>". */
-  portrait: "about/02-photographer-with-camera-black-and-white",
-  /** Key figures shown next to the portrait. */
-  facts: [
-    { value: "2014", label: "Founded in Rome" },
-    { value: "4", label: "Photographers" },
-    { value: "40+", label: "Commercial projects" },
-    { value: "70+", label: "Weddings" },
-  ],
-  /** What the studio delivers, shown under the figures. */
+  portrait: "about/03-photographer-with-camera",
+  /** What the studio delivers, shown beside the portrait. */
   services: ["Photography", "Video", "Motion & Reels", "Hand editing", "RAW files on request"],
   /** Closing band at the end of the page. */
   closing: {

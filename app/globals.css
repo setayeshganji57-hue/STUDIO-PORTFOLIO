@@ -456,6 +456,12 @@ picture img {
   gap: 1rem;
 }
 
+.intro__note {
+  margin-top: -0.4rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
 @media (min-width: 900px) {
   .intro {
     grid-template-columns: 8fr 4fr;
@@ -1027,6 +1033,28 @@ a.contact__email {
 
 a.contact__email:hover {
   color: var(--accent);
+}
+
+.contact__call {
+  margin-top: 1.75rem;
+  padding: 1.25rem 0;
+  border-block: 1px solid var(--line);
+}
+
+.contact__call p {
+  margin-top: 0.4rem;
+}
+
+.contact__call-how {
+  color: var(--muted);
+}
+
+.contact__call-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+  margin-top: 1rem !important;
 }
 
 .contact__based {

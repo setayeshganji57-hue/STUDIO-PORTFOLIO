@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { about, site } from "@/site.config";
 import { photoById } from "@/lib/photos";
 import { sizesFor } from "@/lib/sizes";
 import { Picture } from "@/components/Picture";
+import { BookCall } from "@/components/BookCall";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `About ${site.legalName} — background, experience and way of working. ${site.location.line}.`,
+  description: `About ${site.legalName}, founded in Rome in ${site.founded} — the team, background, experience and way of working. ${site.location.line}.`,
   alternates: { canonical: "/about" },
 };
 
@@ -37,9 +37,7 @@ export default function AboutPage() {
             </section>
           ))}
           <p>
-            <Link href="/contact" className="cta">
-              Start a conversation
-            </Link>
+            <BookCall />
           </p>
         </div>
       </div>

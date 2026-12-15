@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { categories, site } from "@/site.config";
 import { categoryPhotoCount, ogImageFor, projectCover, projectFolder, projectPhotos } from "@/lib/photos";
 import { projectMeta, roman } from "@/lib/site";
+import { BookCall } from "@/components/BookCall";
 import { Picture } from "@/components/Picture";
 
 type Params = { params: Promise<{ slug: string }> };
@@ -97,9 +98,7 @@ export default async function CategoryPage({ params }: Params) {
             {next.title}
           </span>
         </Link>
-        <Link href="/contact" className="cta">
-          Enquire about {category.title.toLowerCase()}
-        </Link>
+        <BookCall />
       </nav>
     </article>
   );

@@ -12,9 +12,11 @@ export const site = {
   legalName: "SS Studio",
   /** Founder, shown on the About page and in search-engine data. */
   founder: "Seta Shah",
+  /** Year the studio was founded. Shown as "Est. 2014" and in search-engine data. */
+  founded: 2014,
   /** Used for search engines and link previews. */
   description:
-    "Photography studio based in Rome, available across Europe. Hotels & travel, portraits, weddings & events, food & beverage, brands & products, sport & outdoor.",
+    "Photography studio based in Rome since 2014, available across Europe. Hotels & travel, portraits, weddings & events, food & beverage, brands & products, sport & outdoor.",
 
   /** The live address of the site, no trailing slash. Vercel sets one automatically if left empty. */
   url: "" as string,
@@ -350,10 +352,9 @@ export const categories: Category[] = [
 /** HOME PAGE text and opening images. */
 export const home = {
   intro: "Photography for hotels, restaurants, celebrations and people — made in Rome, travelling across Europe.",
-  cta: "Enquire about a commission",
   workHeading: "Selected work",
   closingHeading: "Planning something in Rome — or anywhere in Europe?",
-  closingText: "Tell us about the place, the date and what you have in mind. We'll reply with ideas, availability and a quote.",
+  closingText: "Book a free call and tell us about the place, the date and what you have in mind. We'll come back with ideas, availability and a quote.",
   /**
    * Opening sequence. Each slide pairs a wide photo (desktop) with a tall one
    * (phone). Write them as "<category folder>/<project slug>/<file name without .jpg>".
@@ -370,15 +371,22 @@ export const home = {
 /** ABOUT PAGE text. Each string is one paragraph. */
 export const about = {
   heading: "About the studio",
-  lead: "SS Studio is a photography studio based in Rome, making images for hotels, restaurants, brands and the people behind them — across Europe and beyond.",
+  lead: "SS Studio is a photography studio founded in Rome in 2014. Led by photographer Seta Shah, our small team makes images for hotels, restaurants, brands and the people behind them — across Europe and beyond.",
   /** Photo shown on the About page: "<folder>/<file name without .jpg>". */
   portrait: "about/02-photographer-with-camera-black-and-white",
   sections: [
     {
       title: "Background",
       paragraphs: [
-        "SS Studio was founded by photographer Seta Shah, whose eye was first trained in graphic design. That grounding in composition, colour and layout still shapes every frame we make: images built with intention, balanced on the page, and made to work wherever they appear — a website, a brochure, a campaign or a feed.",
-        "Over eight years, that eye has travelled. From Dubai to Amsterdam, from Scotland to Italy, and through cities around the world, we have learned to read a new place quickly — its light, its pace, and the people who give it character.",
+        "Seta Shah founded SS Studio in 2014. Her eye was first trained in graphic design, and she holds a master's degree in multimedia design from Sapienza University of Rome. That grounding in composition, colour and layout still shapes every frame we make: images built with intention, balanced on the page, and made to work wherever they appear — a website, a brochure, a campaign or a feed.",
+        "Since then, the studio has travelled. From Rome to London, Amsterdam and Dubai, and from Slovenia to Scotland and the English countryside, we have learned to read a new place quickly — its light, its pace, and the people who give it character.",
+      ],
+    },
+    {
+      title: "The team",
+      paragraphs: [
+        "SS Studio is a small team rather than a single photographer. Seta leads every project and takes most of the photographs herself; the rest of the team works alongside her when a shoot calls for more hands — larger events, interiors and campaigns.",
+        "We don't bring the same kit to every job. Each project gets its own set of cameras and lenses, chosen for what it needs: light and discreet for a wedding or a busy restaurant service, more extensive for architecture, interiors and brand work.",
       ],
     },
     {
@@ -391,7 +399,7 @@ export const about = {
     {
       title: "How we work",
       paragraphs: [
-        "Every commission begins with a conversation. We learn about your space, your guests and what the images need to do, then shape a clear plan — a shot list, a schedule and, where it helps, a visit beforehand.",
+        "Every commission begins with a free call. We learn about your space, your guests and what the images need to do, then shape a clear plan — a shot list, a schedule and, where it helps, a visit beforehand.",
         "On the day, we work quietly around your team and your guests. Afterwards every image is edited by hand for a consistent finish across the whole set, ready for web, print and social media. Based in Rome, we travel throughout Italy and Europe — and further when a project calls for it.",
       ],
     },
@@ -400,6 +408,18 @@ export const about = {
 
 export const contact = {
   heading: "Let's work together",
-  lead: "For commissions, availability and rates, write or call — we reply within two working days.",
+  lead: "The first conversation is always free. Tell us about your project and we'll find a time to talk — we reply within two working days.",
+} as const;
+
+/**
+ * FREE CALL — the main button on every page.
+ * url: your online booking page (for example a Google Calendar booking page or
+ * Cal.com link). While it's empty, the button goes to the Contact page instead.
+ */
+export const booking = {
+  label: "Book a free call",
+  url: "" as string,
+  /** Shown next to the button on the Home and Contact pages. */
+  note: "The first call is free — no commitment.",
 } as const;
 

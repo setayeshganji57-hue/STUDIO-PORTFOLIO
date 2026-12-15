@@ -54,6 +54,8 @@ function structuredData() {
     name: site.legalName,
     alternateName: site.name,
     description: site.description,
+    foundingDate: String(site.founded),
+    founder: { "@type": "Person", name: site.founder },
     url: siteUrl(),
     image: defaultOg ? `${siteUrl()}${defaultOg}` : undefined,
     address: {

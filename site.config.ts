@@ -149,6 +149,12 @@ export const categories: Category[] = [
     seoDescription: "Portrait photography in Rome and across Europe, for individuals, artists and brands.",
     projects: [
       {
+        slug: "women-portraits",
+        title: "Women portraits",
+        intro: "Women in the studio and in the city — light, shadow and character, in colour and black and white.",
+        cover: "19-portrait-with-cream-headband",
+      },
+      {
         slug: "domdoma",
         title: "DomDoma",
         client: "Retirement home",

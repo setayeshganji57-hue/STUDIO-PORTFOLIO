@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { categories, home, site } from "@/site.config";
+import { booking, categories, home, site } from "@/site.config";
 import { photoById, projectCover } from "@/lib/photos";
 import { links, roman } from "@/lib/site";
 import { sizesFor } from "@/lib/sizes";
 import { Picture } from "@/components/Picture";
 import { HeroSequence } from "@/components/HeroSequence";
+import { BookCall } from "@/components/BookCall";
 
 const TALL_VIEWPORT = "(max-aspect-ratio: 1/1)";
 
@@ -37,10 +38,11 @@ export default function HomePage() {
       <section className="intro">
         <h1 className="intro__line">{home.intro}</h1>
         <div className="intro__aside">
-          <p className="label">{site.location.line}</p>
-          <Link href="/contact" className="cta">
-            {home.cta}
-          </Link>
+          <p className="label">
+            Est. {site.founded} · {site.location.line}
+          </p>
+          <BookCall />
+          <p className="intro__note">{booking.note}</p>
         </div>
       </section>
 
@@ -82,9 +84,7 @@ export default function HomePage() {
         <h2 className="closing__heading">{home.closingHeading}</h2>
         <p className="closing__text">{home.closingText}</p>
         <p className="closing__actions">
-          <Link href="/contact" className="cta">
-            Contact the studio
-          </Link>
+          <BookCall />
           {links.email && (
             <a href={links.email} className="cta cta--quiet">
               {site.email}

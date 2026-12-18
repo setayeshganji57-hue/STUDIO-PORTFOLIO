@@ -10,7 +10,9 @@ export function Footer() {
       <div className="footer__inner">
         <div className="footer__studio">
           <p className="footer__name">{site.legalName}</p>
-          <p className="footer__based">{site.location.line}</p>
+          <p className="footer__based">
+            Est. {site.founded} · {site.location.line}
+          </p>
         </div>
         <ContactLinks className="footer__contact" />
         <nav className="footer__nav" aria-label="Footer">

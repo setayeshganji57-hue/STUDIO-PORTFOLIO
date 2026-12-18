@@ -5,6 +5,7 @@ import { categories, site } from "@/site.config";
 import { ogImageFor, projectFolder, projectPhotos } from "@/lib/photos";
 import { projectMeta } from "@/lib/site";
 import { Gallery } from "@/components/Gallery";
+import { BookCall } from "@/components/BookCall";
 
 type Params = { params: Promise<{ slug: string; project: string }> };
 
@@ -89,9 +90,7 @@ export default async function ProjectPage({ params }: Params) {
           <Link href={`/work/${category.slug}`} className="cta cta--quiet">
             All {category.title.toLowerCase()}
           </Link>
-          <Link href="/contact" className="cta">
-            Enquire about a similar project
-          </Link>
+          <BookCall />
         </p>
       </nav>
     </article>

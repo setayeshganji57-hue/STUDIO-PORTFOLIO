@@ -88,6 +88,22 @@ export const categories: Category[] = [
     seoDescription: "Hotel and travel photography from Rome, for hotels and destinations across Europe.",
     projects: [
       {
+        slug: "the-savoy",
+        title: "The Savoy",
+        client: "Hotel",
+        location: "London",
+        intro: "A chandelier-lit lounge, river-view suites and marble bathrooms — the Savoy, room by room.",
+        cover: "01-chandelier-lounge-with-green-velvet",
+      },
+      {
+        slug: "the-londoner",
+        title: "The Londoner",
+        client: "Hotel",
+        location: "London",
+        intro: "From the façade on Leicester Square to the rooftop view — suites, bars and private dining across the hotel.",
+        cover: "03-suite-living-room-with-city-view",
+      },
+      {
         slug: "thurstan-zetter-bloomsbury",
         title: "Thurstan — Zetter Bloomsbury",
         client: "Hotel",
@@ -104,6 +120,15 @@ export const categories: Category[] = [
         year: 2024,
         intro: "A Cotswold-stone inn through the seasons — fireside rooms, the kitchen's plates and the countryside around it.",
         cover: "01-stone-facade-with-wisteria",
+      },
+      {
+        slug: "anantara-amsterdam",
+        title: "Anantara — Amsterdam",
+        client: "Hotel lifestyle campaign",
+        location: "Amsterdam",
+        year: 2020,
+        intro: "Tulip fields, canal boats and a red-lit sauna — a hotel's guests, out in the city and back in their suite.",
+        cover: "01-couple-on-canal-boat-with-canal-houses",
       },
       {
         slug: "villa-bellevue",
@@ -137,6 +162,13 @@ export const categories: Category[] = [
         title: "Seaside resort",
         intro: "Cabanas, a floating breakfast, paddleboards on the bay and the pool after dark.",
         cover: "05-pool-cabanas-reflected-in-water",
+      },
+      {
+        slug: "aerial",
+        title: "Aerial",
+        client: "Drone and helicopter photography",
+        intro: "A villa in Barbados, a golf resort in Florida, the Shard by day and night, and the colleges of Oxford — from above.",
+        cover: "01-villa-at-dusk-with-lit-pool-barbados",
       },
     ],
   },
@@ -173,6 +205,15 @@ export const categories: Category[] = [
     intro: "Celebrations as they really felt — documented quietly, edited with care.",
     seoDescription: "Wedding and event photography in Rome, Italy and across Europe.",
     projects: [
+      {
+        slug: "tottenham-hotspur-stadium",
+        title: "Tottenham Hotspur Stadium",
+        client: "Matchday hospitality",
+        location: "London",
+        year: 2019,
+        intro: "Lounges, bars and dining rooms with a view of the pitch — matchday hospitality, guest by guest.",
+        cover: "01-friends-dining-with-stadium-view",
+      },
       {
         slug: "sara-luka",
         title: "Sara & Luka",
